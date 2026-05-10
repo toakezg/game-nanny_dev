@@ -4,7 +4,7 @@
 
 This DCS-3 note tracks the playable loop operations that convert the evidence-backed node into a working plain web prototype.
 
-The operation stays bounded to hand-authored puzzles, draggable nodes, visible edges, live crossing detection, a crossing counter, reset, solved feedback at zero crossings, and a simple solve-gated next-puzzle flow.
+The operation stays bounded to a hand-authored starter puzzle pack, draggable nodes, visible edges, live crossing detection, a crossing counter, reset, solved feedback at zero crossings, and a simple solve-gated next-puzzle flow.
 
 ## Source Evidence
 
@@ -21,7 +21,7 @@ The operation stays bounded to hand-authored puzzles, draggable nodes, visible e
 | --- | --- |
 | `index.html` | Static shell for status, controls, and one canvas board. |
 | `styles.css` | Calm, readable one-screen layout and canvas sizing. |
-| `puzzles.js` | Hand-authored puzzle data with start and known solution coordinates. |
+| `puzzles.js` | Six hand-authored starter puzzles with start and known solution coordinates. |
 | `app.js` | Canvas rendering, pointer dragging, crossing detection, reset, solved state, next-puzzle flow, and test hooks. |
 | `progress.md` | Continuation notes, tool setup findings, and next-agent TODOs. |
 
@@ -60,7 +60,9 @@ flowchart TD
 | `first-tangle` | 3 | 0 | Enabled |
 | `split-focus` | 13 | 0 | Enabled |
 | `branch-knot` | 4 | 0 | Enabled |
-| `five-point-thought` | 5 | 0 | Final puzzle, Done disabled |
+| `five-point-thought` | 5 | 0 | Enabled |
+| `quiet-hex` | 4 | 0 | Enabled |
+| `side-loop` | 7 | 0 | Final puzzle, Done disabled |
 
 ## Verification Commands And Results
 
@@ -75,6 +77,9 @@ flowchart TD
 | `node C:\Users\natha\.codex\skills\develop-web-game\scripts\web_game_playwright_client.js --url http://127.0.0.1:8765/index.html --actions-json ... --screenshot-dir .\test-artifacts\content-extension-initial` | Passed after the content extension and captured the updated initial puzzle state. |
 | Custom all-puzzle Playwright drag/evaluate script | Passed: all 4 puzzles start tangled, each known solution reaches 0 crossings by dragging, reset restores each puzzle, Next is blocked before solve, Next advances only after solve, final Done does not advance, shared-endpoint skip still returns 0, no browser console errors. |
 | Mobile viewport Playwright screenshot at 390x760 | Passed: no console errors, status text and controls fit, canvas remains visible. Captured `test-artifacts/content-extension-mobile.png`. |
+| `node C:\Users\natha\.codex\skills\develop-web-game\scripts\web_game_playwright_client.js --url http://127.0.0.1:8765/index.html --actions-json ... --screenshot-dir .\test-artifacts\starter-pack-initial` | Passed after the starter-pack completion and captured the six-puzzle initial state. |
+| Custom six-puzzle Playwright drag/evaluate script | Passed: all 6 puzzles start tangled, every known solution reaches 0 crossings by dragging, reset restores each puzzle, Next is blocked before solve, Next advances only after solve, final Done remains disabled and does not advance, shared-endpoint skip still returns 0, no browser console errors. |
+| Mobile viewport Playwright screenshot at 390x760 after starter-pack completion | Passed: no console errors, status text and controls fit, canvas remains visible. Captured `test-artifacts/starter-pack-mobile.png`. |
 
 ## Workflow Weak Points After This Run
 
@@ -82,8 +87,8 @@ flowchart TD
 - The web-game verification skill required Playwright and Chromium setup before it could run. A future DCS skill should separate project dependencies from external test-tool dependencies.
 - DCS-3 operations worked well when the DCS-2 node had explicit inputs, outputs, and tests. The workflow should make that DCS-2-to-DCS-3 bridge mandatory before implementation.
 - The handoff packet needs a stable convention for recording verification commands, tool setup failures, and created runtime files.
-- Content extension exposed a useful DCS skill rule: when a node has content data and runtime logic, test both the data contract and the UI flow. Here, puzzle data and Next gating both needed explicit verification.
+- Content extension exposed a useful DCS skill rule: when a node has content data and runtime logic, test both the data contract and the UI flow. Here, puzzle data, Next gating, reset, final Done behavior, and viewport fit all needed explicit verification.
 
 ## DCS-3 Gate
 
-DCS-3 is complete for the first playable loop and a small content-extension pass. The next bounded project pass should either add 1 to 3 more puzzles to reach the lower v1 starter-puzzle target or run a DCS-4 reflection focused on turning the DCS workflow into a skill.
+DCS-3 is complete for the first playable loop and the lower v1 starter-puzzle target. The next bounded project pass should be a DCS-4 reflection focused on turning the DCS workflow into a skill, or a narrow playtest-polish pass if the player reports specific friction.

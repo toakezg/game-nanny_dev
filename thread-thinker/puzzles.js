@@ -89,5 +89,50 @@ window.THREAD_THINKER_PUZZLES = [
       ["D", "F"],
       ["E", "F"]
     ]
+  },
+  {
+    id: "quiet-hex",
+    title: "Quiet Hex",
+    nodes: [
+      { id: "A", label: "A", x: 730, y: 150, startX: 730, startY: 150, solutionX: 270, solutionY: 150 },
+      { id: "B", label: "B", x: 450, y: 100, startX: 450, startY: 100, solutionX: 630, solutionY: 150 },
+      { id: "C", label: "C", x: 450, y: 310, startX: 450, startY: 310, solutionX: 720, solutionY: 310 },
+      { id: "D", label: "D", x: 185, y: 470, startX: 185, startY: 470, solutionX: 630, solutionY: 470 },
+      { id: "E", label: "E", x: 170, y: 140, startX: 170, startY: 140, solutionX: 270, solutionY: 470 },
+      { id: "F", label: "F", x: 450, y: 520, startX: 450, startY: 520, solutionX: 180, solutionY: 310 },
+      { id: "G", label: "G", x: 715, y: 470, startX: 715, startY: 470, solutionX: 450, solutionY: 310 }
+    ],
+    edges: [
+      ["A", "B"],
+      ["B", "C"],
+      ["C", "D"],
+      ["D", "E"],
+      ["E", "F"],
+      ["F", "A"],
+      ["A", "G"],
+      ["C", "G"],
+      ["E", "G"]
+    ]
+  },
+  {
+    id: "side-loop",
+    title: "Side Loop",
+    nodes: [
+      { id: "A", label: "A", x: 700, y: 450, startX: 700, startY: 450, solutionX: 220, solutionY: 180 },
+      { id: "B", label: "B", x: 200, y: 170, startX: 200, startY: 170, solutionX: 450, solutionY: 130 },
+      { id: "C", label: "C", x: 450, y: 510, startX: 450, startY: 510, solutionX: 680, solutionY: 180 },
+      { id: "D", label: "D", x: 690, y: 160, startX: 690, startY: 160, solutionX: 650, solutionY: 430 },
+      { id: "E", label: "E", x: 210, y: 455, startX: 210, startY: 455, solutionX: 450, solutionY: 500 },
+      { id: "F", label: "F", x: 450, y: 110, startX: 450, startY: 110, solutionX: 250, solutionY: 430 }
+    ],
+    edges: [
+      ["A", "B"],
+      ["B", "C"],
+      ["C", "D"],
+      ["D", "E"],
+      ["E", "F"],
+      ["F", "A"],
+      ["A", "D"]
+    ]
   }
 ];
