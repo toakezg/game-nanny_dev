@@ -82,6 +82,7 @@ No DCS-5 visual diagnostic, DCS-6 role/agent layer, or DCS-7 living-system autom
 | Graph-semantics audit | Confirmed 2 reciprocal pairs, 19 YAML edges collapsing to 17 runtime edges, and overwrite behavior on the later reciprocal record. |
 | Graph-semantics audit rerun | Repeated the check with the same `.venv` and got the same 2 reciprocal pairs, 19-to-17 collapse, and `0.1` overwrite result. |
 | Workflow growth | Captured the repeated-check loop in `docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md` as a reusable maintenance template. |
+| Prompt ready | Added a short paste-ready prompt form to the workflow note for repeated maintenance runs. |
 
 ## Layer Status
 
@@ -586,6 +587,7 @@ Results:
 
 - The repeated-check loop is now captured in `docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md`.
 - The stable pieces are separated from one-off repairs and the current reciprocal-edge decision.
+- The workflow note now includes a short prompt form that is ready to paste for future maintenance passes.
 - No DCS-3 audit rerun was needed because this pass was about workflow growth, not new graph evidence.
 
 ## Best Next Prompt

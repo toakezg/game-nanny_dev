@@ -123,6 +123,8 @@ That workflow note keeps the stable parts separate from one-off decisions:
 - one-off parts: the original `art` and `tarot` repair and the current reciprocal-edge semantic decision
 - optional parts: writing export verification, which should stay outside the default loop unless a writing artifact is explicitly needed
 
+The short prompt in that note is the preferred paste-ready form for future maintenance passes when the evidence has not changed.
+
 ## Next Gate
 
 The next safe move is not DCS-5/6/7 implementation. It is either:

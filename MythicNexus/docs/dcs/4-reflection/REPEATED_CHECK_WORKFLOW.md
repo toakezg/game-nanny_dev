@@ -49,6 +49,14 @@ Keep the pass refinement-first. Reuse the stable environment and graph-semantics
 Verify only the checks that are still relevant to the current question, summarize what is now stable, and stop with the next bounded prompt.
 ```
 
+## Short Prompt
+
+Use this when the same maintenance question comes back and the stable evidence has not changed:
+
+```text
+Continue DCS Recursive Forge inside F:\projects\MythicNexus\MythicNexus. Re-read the current DCS packet plus core, expansion, operation, reflection, `data/network.yaml`, `requirements.txt`, `.venv/pyvenv.cfg`, `run.py`, and `mythicnexus/network_model.py`. Run a bounded DCS-4 workflow-growth refinement pass only. Keep it refinement-first, preserve the current stable zones and reciprocal-edge decision, do not enter DCS-5/6/7, and stop with the next bounded prompt.
+```
+
 ## Next Valid Move
 
 - If the project state changes, rerun the stable checks and update this note.
