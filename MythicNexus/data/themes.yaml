@@ -1,0 +1,26 @@
+# Optional metadata for tagging/coloring concepts (web view uses this)
+colors:
+  games: "#3b82f6"
+  addon: "#2563eb"
+  combat: "#1d4ed8"
+
+  symbolic: "#ef4444"
+  art: "#dc2626"
+  tarot: "#b91c1c"
+
+  graphs: "#10b981"
+  yaml: "#059669"
+  learning: "#047857"
+
+  notes: "#f59e0b"
+  plugins: "#d97706"
+
+  api: "#8b5cf6"
+  local: "#7c3aed"
+  automation: "#6d28d9"
+
+  guitar: "#14b8a6"
+  theory: "#0d9488"
+
+  game: "#e11d48"
+  narrative: "#be123c"

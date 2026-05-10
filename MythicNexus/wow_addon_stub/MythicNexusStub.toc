@@ -1,0 +1,5 @@
+## Interface: 20504
+## Title: MythicNexusStub
+## Notes: /mnx to say hello. Demo stub from Mythic Nexus pack.
+## Author: NVN + GPT-5
+MythicNexusStub.lua

@@ -1,0 +1,54 @@
+# Nodes and edges inspired by our past projects & ideas
+seed: "Mythic Nexus"
+decay: 0.012
+jitter: 0.03
+
+nodes:
+  - id: wow
+    label: "WoW"
+    tags: [games, addon, combat]
+  - id: juxta
+    label: "Juxta"
+    tags: [symbolic, art, tarot]
+  - id: nexusflow
+    label: "NexusFlow"
+    tags: [graphs, yaml, learning]
+  - id: obsidian
+    label: "Obsidian"
+    tags: [notes, plugins]
+  - id: ai
+    label: "AI / GPT"
+    tags: [api, local, automation]
+  - id: music
+    label: "Music"
+    tags: [guitar, theory]
+  - id: psych
+    label: "Psych!"
+    tags: [game, narrative]
+
+edges:
+  - source: wow
+    target: obsidian
+    weight: 1.2
+  - source: wow
+    target: ai
+    weight: 0.4
+  - source: juxta
+    target: nexusflow
+    weight: 0.4
+  - source: juxta
+    target: music
+    weight: 0.5
+  - source: nexusflow
+    target: ai
+    weight: 1.1
+  - source: obsidian
+    target: ai
+    weight: 1.2
+  - source: psych
+    target: ai
+    weight: 1
+  - source: music
+    target: obsidian
+    weight: 1.3
+    

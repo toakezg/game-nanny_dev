@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Mythic Nexus — Static Network View</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header>
+  <img src="../visuals/logo.svg" alt="Mythic Nexus" class="logo"/>
+  <h1>Mythic Nexus — Static Network View</h1>
+</header>
+
+<main>
+  <div class="controls">
+    <button id="randomize">Randomize Weights</button>
+    <button id="reset">Reset</button>
+    <span class="note">No external libraries; offline & portable.</span>
+  </div>
+
+  <svg id="network" width="960" height="540" viewBox="0 0 960 540" aria-label="Network Graph"></svg>
+</main>
+
+<script>
+const DATA = {
+  nodes: [
+    {id:'wow', label:'WoW', tags:['games','addon','combat']},
+    {id:'juxta', label:'Juxta', tags:['symbolic','art','tarot']},
+    {id:'nexusflow', label:'NexusFlow', tags:['graphs','yaml','learning']},
+    {id:'obsidian', label:'Obsidian', tags:['notes','plugins']},
+    {id:'ai', label:'AI / GPT', tags:['api','local','automation']},
+    {id:'music', label:'Music', tags:['guitar','theory']},
+    {id:'psych', label:'Psych!', tags:['game','narrative']},
+  ],
+  edges: [
+    {source:'wow', target:'obsidian', weight:1.2},
+    {source:'wow', target:'ai', weight:1.4},
+    {source:'juxta', target:'nexusflow', weight:1.6},
+    {source:'juxta', target:'music', weight:0.9},
+    {source:'nexusflow', target:'ai', weight:1.8},
+    {source:'obsidian', target:'ai', weight:1.5},
+    {source:'psych', target:'ai', weight:0.7},
+    {source:'music', target:'obsidian', weight:0.6},
+  ]
+};
+
+let originalEdges = JSON.parse(JSON.stringify(DATA.edges));
+let edges = JSON.parse(JSON.stringify(DATA.edges));
+
+const svg = document.getElementById('network');
+const W = svg.viewBox.baseVal.width;
+const H = svg.viewBox.baseVal.height;
+
+function circleLayout(n, r=200) {
+  const cx = W/2, cy = H/2;
+  const pts = [];
+  for (let i=0;i<n;i++) {
+    const a = (2*Math.PI)*(i/n);
+    pts.push({x: cx + r*Math.cos(a), y: cy + r*Math.sin(a)});
+  }
+  return pts;
+}
+
+function render() {
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const layout = circleLayout(DATA.nodes.length, Math.min(W,H)*0.35);
+  const pos = {};
+  DATA.nodes.forEach((node, i) => { pos[node.id] = layout[i]; });
+
+  // Edges
+  edges.forEach(e => {
+    const a = pos[e.source], b = pos[e.target];
+    const lw = 1 + 3*(e.weight/5);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+    line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+    line.setAttribute('stroke', '#555');
+    line.setAttribute('stroke-width', lw);
+    line.setAttribute('opacity', 0.7);
+    svg.appendChild(line);
+  });
+
+  // Nodes
+  DATA.nodes.forEach(n => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', `translate(${pos[n.id].x},${pos[n.id].y})`);
+
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', 18 + 2*(n.tags?.length || 0));
+    c.setAttribute('fill', 'white');
+    c.setAttribute('stroke', 'black');
+    c.setAttribute('stroke-width', 2);
+    g.appendChild(c);
+
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('dominant-baseline', 'middle');
+    t.setAttribute('font-size', 12);
+    t.textContent = n.label || n.id;
+    g.appendChild(t);
+
+    svg.appendChild(g);
+  });
+}
+
+function randomize() {
+  edges.forEach(e => {
+    e.weight = Math.max(0.2, Math.min(5, e.weight + (Math.random()*0.8 - 0.4)));
+  });
+  render();
+}
+
+function reset() {
+  edges = JSON.parse(JSON.stringify(originalEdges));
+  render();
+}
+
+document.getElementById('randomize').addEventListener('click', randomize);
+document.getElementById('reset').addEventListener('click', reset);
+
+render();
+</script>
+</body>
+</html>
