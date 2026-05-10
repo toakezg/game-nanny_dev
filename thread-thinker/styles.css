@@ -130,9 +130,24 @@ button:disabled {
 }
 
 .insight-panel h2 {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: 14px;
   line-height: 1.2;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.small-toggle {
+  min-width: 86px;
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
 }
 
 .insight-panel p,

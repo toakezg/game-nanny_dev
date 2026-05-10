@@ -8,6 +8,7 @@
   const resetButton = document.getElementById("resetButton");
   const nextButton = document.getElementById("nextButton");
   const crossingMapText = document.getElementById("crossingMapText");
+  const markerToggle = document.getElementById("markerToggle");
   const observerText = document.getElementById("observerText");
   const nudgerText = document.getElementById("nudgerText");
   const verifierText = document.getElementById("verifierText");
@@ -30,6 +31,7 @@
     dragCount: 0,
     bestCrossings: 0,
     cycleLog: [],
+    showCrossingMarkers: true,
     solvedLogged: false,
     solved: false
   };
@@ -282,7 +284,7 @@
 
     if (crossingMapText) {
       crossingMapText.textContent = firstCrossing
-        ? `First crossing: ${formatEdge(firstCrossing.edgeA)} with ${formatEdge(firstCrossing.edgeB)} near ${Math.round(firstCrossing.x)}, ${Math.round(firstCrossing.y)}.`
+        ? `First crossing: ${formatEdge(firstCrossing.edgeA)} with ${formatEdge(firstCrossing.edgeB)} near ${Math.round(firstCrossing.x)}, ${Math.round(firstCrossing.y)}. ${state.showCrossingMarkers ? "Markers are visible." : "Markers are hidden."}`
         : "No crossings remain on the current board.";
     }
 
@@ -367,7 +369,7 @@
   }
 
   function drawCrossingMarkers() {
-    if (state.solved) {
+    if (state.solved || !state.showCrossingMarkers) {
       return;
     }
     for (const detail of crossingDetails()) {
@@ -498,6 +500,25 @@
     render();
   }
 
+  function setMarkerVisibility(visible) {
+    state.showCrossingMarkers = Boolean(visible);
+    updateInsightPanel();
+    updateMarkerToggle();
+    render();
+  }
+
+  function toggleMarkers() {
+    setMarkerVisibility(!state.showCrossingMarkers);
+  }
+
+  function updateMarkerToggle() {
+    if (!markerToggle) {
+      return;
+    }
+    markerToggle.textContent = state.showCrossingMarkers ? "Markers On" : "Markers Off";
+    markerToggle.setAttribute("aria-pressed", state.showCrossingMarkers ? "true" : "false");
+  }
+
   function renderGameToText() {
     return JSON.stringify({
       coordinate_system: "canvas pixels, origin top-left, x right, y down",
@@ -516,6 +537,7 @@
       selected_node: state.selectedNodeId,
       drag_count: state.dragCount,
       best_crossings: state.bestCrossings,
+      crossing_markers_visible: state.showCrossingMarkers,
       helpers: {
         observer: observerText ? observerText.textContent : "",
         nudger: nudgerText ? nudgerText.textContent : "",
@@ -537,6 +559,9 @@
   canvas.addEventListener("pointercancel", handlePointerUp);
   resetButton.addEventListener("click", resetPuzzle);
   nextButton.addEventListener("click", nextPuzzle);
+  if (markerToggle) {
+    markerToggle.addEventListener("click", toggleMarkers);
+  }
 
   window.render_game_to_text = renderGameToText;
   window.advanceTime = function () {
@@ -550,11 +575,14 @@
     nextPuzzle,
     resetPuzzle,
     segmentsIntersect,
+    setMarkerVisibility,
     setNodePosition,
+    toggleMarkers,
     getState: () => JSON.parse(renderGameToText())
   };
 
   if (puzzles.length > 0) {
     loadPuzzle(0);
+    updateMarkerToggle();
   }
 })();
