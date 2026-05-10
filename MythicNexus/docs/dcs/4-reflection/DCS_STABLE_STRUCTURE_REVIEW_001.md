@@ -113,12 +113,24 @@ flowchart TD
 - The reflection pass can now name valid higher-layer candidates, but the bounds still matter because the web surface, notes parser, and automation roadmap are not stable enough for broad expansion.
 - The useful pattern is not "expand every layer"; it is "derive the next layer only when the previous layer exposes a concrete invariant, mismatch, or repeatable procedure."
 
+## Workflow Growth Note
+
+The repeated checks now have a reusable maintenance shape, captured in `docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md`.
+
+That workflow note keeps the stable parts separate from one-off decisions:
+
+- stable parts: DCS packet readback, repaired `.venv` validation, YAML endpoint integrity, reciprocal-pair count, and `nx.Graph()` collapse behavior
+- one-off parts: the original `art` and `tarot` repair and the current reciprocal-edge semantic decision
+- optional parts: writing export verification, which should stay outside the default loop unless a writing artifact is explicitly needed
+
 ## Next Gate
 
 The next safe move is not DCS-5/6/7 implementation. It is either:
 
 - a bounded DCS-3 cleanup that normalizes reciprocal YAML records, if the source of truth should stay undirected, or
 - a bounded DCS-3 model change that preserves edge direction or multiedge semantics, if the mirrored records are meant to stay distinct, or
-- a DCS-4 skill/workflow tightening pass that encodes this stable-structure pattern into the local DCS skill.
+- a DCS-4 workflow-growth pass that turns the repeated environment and graph-semantics checks into a reusable maintenance recipe.
 
 The repeat audit does not add new semantic evidence. It only strengthens confidence that the current lossiness is real and reproducible.
+
+The reusable workflow note is now the preferred next anchor for repeated maintenance runs.

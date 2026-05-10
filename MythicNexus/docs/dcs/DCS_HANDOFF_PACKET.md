@@ -24,6 +24,8 @@ The follow-up DCS-3 graph-semantics audit confirmed that reciprocal edge records
 
 This repeated DCS-3 audit re-ran the same check in the repaired `.venv` and confirmed the same 2 reciprocal pairs, 19 YAML edge records, 17 runtime edges, and overwrite behavior on the later reciprocal record.
 
+The workflow-growth pass now has a reusable note in `docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md` so future runs can focus on maintenance and not re-derive the same prompt shape.
+
 No DCS-5 visual diagnostic, DCS-6 role/agent layer, or DCS-7 living-system automation has been entered.
 
 ## Files Created
@@ -79,6 +81,7 @@ No DCS-5 visual diagnostic, DCS-6 role/agent layer, or DCS-7 living-system autom
 | Continued environment verification | Reused the repaired `.venv`, confirmed Python 3.14.4 and `networkx 3.6.1`, and rechecked `NexusGraph.to_nx` without writing visuals. |
 | Graph-semantics audit | Confirmed 2 reciprocal pairs, 19 YAML edges collapsing to 17 runtime edges, and overwrite behavior on the later reciprocal record. |
 | Graph-semantics audit rerun | Repeated the check with the same `.venv` and got the same 2 reciprocal pairs, 19-to-17 collapse, and `0.1` overwrite result. |
+| Workflow growth | Captured the repeated-check loop in `docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md` as a reusable maintenance template. |
 
 ## Layer Status
 
@@ -556,6 +559,35 @@ Results:
 - `nx.Graph()` still collapsed 19 YAML edge records to 17 runtime edges.
 - Both mirrored edge pairs still resolved to runtime weight `0.1` on the graph edge.
 
+## DCS-4 Workflow Growth Cycle 006
+
+Files touched:
+
+- `docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md`
+- `docs/dcs/4-reflection/DCS_STABLE_STRUCTURE_REVIEW_001.md`
+- `docs/dcs/DCS_HANDOFF_PACKET.md`
+
+Commands run:
+
+```powershell
+Get-Content docs/dcs/DCS_HANDOFF_PACKET.md
+Get-Content docs/dcs/1-core/MYTHIC_NEXUS_CORE.md
+Get-Content docs/dcs/2-expansion/SYMBOLIC_NETWORK_SURFACE.md
+Get-Content docs/dcs/3-operations/DATA_INTEGRITY_OPERATION.md
+Get-Content docs/dcs/4-reflection/DCS_STABLE_STRUCTURE_REVIEW_001.md
+Get-Content data/network.yaml
+Get-Content requirements.txt
+Get-Content .venv/pyvenv.cfg
+Get-Content run.py
+Get-Content mythicnexus/network_model.py
+```
+
+Results:
+
+- The repeated-check loop is now captured in `docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md`.
+- The stable pieces are separated from one-off repairs and the current reciprocal-edge decision.
+- No DCS-3 audit rerun was needed because this pass was about workflow growth, not new graph evidence.
+
 ## Best Next Prompt
 
 ```text
@@ -567,33 +599,33 @@ Re-read:
 - docs/dcs/2-expansion/SYMBOLIC_NETWORK_SURFACE.md
 - docs/dcs/3-operations/DATA_INTEGRITY_OPERATION.md
 - docs/dcs/4-reflection/DCS_STABLE_STRUCTURE_REVIEW_001.md
+- docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md
 - data/network.yaml
 - requirements.txt
 - .venv/pyvenv.cfg
 - run.py
 - mythicnexus/network_model.py
 
-Run a bounded DCS-3 cleanup-or-model decision pass only.
+Run a bounded DCS-4 workflow-growth refinement pass only.
 
 Goal:
-- Decide whether reciprocal edge records in data/network.yaml should be normalized away or preserved by changing the graph model.
-- Keep the pass audit-first. Do not change graph behavior unless the evidence clearly supports a tiny data-only cleanup or a model adjustment.
-- Do not change visuals, web code, Obsidian notes, addon code, or environment setup.
+- Convert the repeated environment and graph-semantics checks into a compact reusable workflow note or prompt structure.
+- Keep the pass refinement-first. Do not change graph behavior, visuals, web code, Obsidian notes, addon code, or environment setup.
+- Preserve the current stable zones and the current semantic decision about reciprocal edges.
 - Do not enter DCS-5 visuals, DCS-6 roles/agents, or DCS-7 automation.
 - Do not add a generator, editor, server, persistence, or broad roadmap feature.
 
 Verification:
 - Use `.venv\Scripts\python.exe`.
-- Confirm `data/network.yaml` still has no missing edge endpoints.
-- List reciprocal edge pairs and show how many YAML edge records collapse under `nx.Graph()`.
-- If no data change is made, document the semantic decision and next gate.
-- If a tiny data-only cleanup is made, verify YAML parse, endpoint integrity, and `NexusGraph.to_nx` again.
-- Record exact commands and results.
+- Re-read the current handoff, core, expansion, operation, and reflection notes as workflow evidence.
+- Summarize what repeated checks are now stable, what should be folded into a reusable prompt, and what should stay as a one-off audit.
+- If you draft or revise a workflow note, keep it bounded to the actual repeated checks already proven here.
+- Record exact commands and results, but do not rerun the graph-semantics audit unless a new question appears.
 
 Update:
 - docs/dcs/DCS_HANDOFF_PACKET.md
-- docs/dcs/3-operations/GRAPH_SEMANTICS_AUDIT.md
 - docs/dcs/4-reflection/DCS_STABLE_STRUCTURE_REVIEW_001.md
+- docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md
 
 Stop with the next bounded prompt.
 ```
