@@ -57,6 +57,27 @@ This is not a bug by itself. It is the next derivable DCS-3 decision point becau
 
 The environment verification pass did not resolve the semantic choice; it only proved the runtime remains healthy enough for the next bounded audit.
 
+## Graph Semantics Audit Outcome
+
+The follow-up DCS-3 graph-semantics audit confirmed that the reciprocal records are redundant under the current runtime model.
+
+Observed pairs:
+
+- `wow -> juxta` and `juxta -> wow`
+- `wow -> nexusflow` and `nexusflow -> wow`
+
+Observed behavior:
+
+- `data/network.yaml` still has no missing edge endpoints.
+- 19 YAML edge records collapse to 17 `nx.Graph()` edges.
+- The later reciprocal record overwrites the earlier edge weight in the undirected graph, so both mirrored pairs resolve to weight `0.1`.
+
+Interpretation:
+
+- The source file is expressing mirrored relationship records.
+- The current code does not preserve those records separately.
+- The data is therefore redundant in runtime terms, but still semantically loaded enough that blind cleanup would be risky without deciding whether the model should stay undirected or become directional.
+
 ## Layer Formation Logic
 
 ```mermaid
@@ -94,6 +115,6 @@ flowchart TD
 
 The next safe move is not DCS-5/6/7 implementation. It is either:
 
-- a bounded DCS-3 graph-semantics audit that decides how to treat reciprocal YAML edges under `nx.Graph`,
-- another small DCS-3 audit of web/YAML drift, or
+- a bounded DCS-3 cleanup that normalizes reciprocal YAML records, if the source of truth should stay undirected, or
+- a bounded DCS-3 model change that preserves edge direction or multiedge semantics, if the mirrored records are meant to stay distinct, or
 - a DCS-4 skill/workflow tightening pass that encodes this stable-structure pattern into the local DCS skill.
