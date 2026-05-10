@@ -43,7 +43,7 @@
 - Core object model: nodes and edges.
 - Truth metric: crossing count.
 - Win condition: zero crossings.
-- Content path: one puzzle first, then 3 to 5, then 5 to 10.
+- Content path: one puzzle first, now 4 total, then 5 to 10.
 - Build path: plain HTML/CSS/JS unless a real blocker appears.
 - Guardrail: no generator, editor, story, scoring layer, platform thinking, or heavy polish in v1.
 
@@ -54,7 +54,7 @@
 | DCS-0 Seed | Run | Target identity and primitives are stable. |
 | DCS-1 Core | Run | `SPEC.md` and `HANDOFF.md` provide enough canonical scope. |
 | DCS-2 Expansion | Run for playable loop only | The core loop is the only node that should be expanded before implementation. |
-| DCS-3 Operations | Run for playable loop only | The prototype now has one hand-authored puzzle, drag interaction, live crossing detection, reset, solved feedback, and verification evidence. |
+| DCS-3 Operations | Run for playable loop and content extension | The prototype now has 4 hand-authored puzzles, drag interaction, live crossing detection, reset, solved feedback, solve-gated next flow, and verification evidence. |
 | DCS-4 Reflection | Run | The run needed workflow weak-point analysis and skill-conversion notes. |
 | DCS-5 Visual | Skipped | Mermaid maps were included, but no separate visual intelligence pass is needed yet. |
 | DCS-6 Agents | Skipped | The project is too small for multi-agent ownership. |
@@ -72,7 +72,7 @@ flowchart TD
     F --> G[Static HTML/CSS/JS prototype]
     G --> H[Playwright and geometry verification]
     H --> I[Updated handoff packet]
-    I --> J[Next prompt: add 3 to 5 puzzles]
+    I --> J[Next prompt: starter-pack completion or workflow skill reflection]
 ```
 
 ## Verified Output
@@ -85,22 +85,25 @@ flowchart TD
 - The project-local `.venv\Scripts\python.exe` was checked first but failed because it points at a missing Python path; system `python` 3.14.4 was used for the static server.
 - The Playwright client ran after installing its missing external test dependency and captured initial state with 3 crossings.
 - A custom Playwright verification dragged the puzzle to its known solution and confirmed 0 crossings, solved state true, reset back to 3 crossings, shared-endpoint skip behavior, crossing/non-crossing cases, and no browser console errors.
+- A second custom Playwright verification covered all 4 puzzles: every puzzle starts tangled, every known solution reaches 0 crossings by dragging, reset restores each puzzle, Next is blocked before solve, Next advances after solve, the final Done button does not advance, shared-endpoint skip behavior still holds, and no browser console errors were reported.
+- A mobile viewport screenshot at 390x760 confirmed the status text, controls, and canvas remain visible without overlap.
 - The workflow review now has live DCS-3 evidence for future skill conversion.
 
 ## DCS-3 Operation Summary
 
-The implemented prototype uses a single canvas and hand-authored puzzle data. `puzzles.js` keeps node starts and known solution coordinates editable by hand. `app.js` exposes `window.render_game_to_text`, `window.advanceTime`, and `window.ThreadThinker` helpers so browser tests can inspect state, verify geometry, move nodes, and reset the puzzle.
+The implemented prototype uses a single canvas and hand-authored puzzle data. `puzzles.js` keeps node starts and known solution coordinates editable by hand. `app.js` exposes `window.render_game_to_text`, `window.advanceTime`, and `window.ThreadThinker` helpers so browser tests can inspect state, verify geometry, move nodes, reset the puzzle, and advance through solved puzzles.
 
-Current starter puzzle:
+Current puzzle set:
 
-- Puzzle id: `first-tangle`
-- Nodes: A, B, C, D, E
-- Edges: A-B, B-C, C-D, D-A, A-E, B-E, C-E, D-E
-- Start state: 3 crossings
-- Known solved state: 0 crossings
+| Puzzle | Nodes | Start Crossings | Known Solved Crossings |
+| --- | --- | ---: | ---: |
+| `first-tangle` | A, B, C, D, E | 3 | 0 |
+| `split-focus` | A, B, C, D, E, F, G | 13 | 0 |
+| `branch-knot` | A, B, C, D, E, F, G | 4 | 0 |
+| `five-point-thought` | A, B, C, D, E, F | 5 | 0 |
 
 ## Best Next Prompt
 
 ```text
-Continue the DCS Recursive Forge Workflow for F:\projects\game-nanny\thread-thinker. Re-read docs/dcs/DCS_HANDOFF_PACKET.md, docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md, SPEC.md, HANDOFF.md, index.html, app.js, and puzzles.js. Run a bounded DCS-3 content-extension pass only: add 3 to 5 hand-authored puzzles plus a simple next-puzzle flow, keeping the same plain HTML/CSS/JS structure. Do not add procedural generation, an editor, scoring, timers, save systems, story, DCS-5 visuals, DCS-6 agents, or DCS-7 automation. Verify each puzzle has a reachable zero-crossing solution, reset works per puzzle, next-puzzle flow advances only after solve, and crossing detection still skips shared endpoints. Update docs/dcs/DCS_HANDOFF_PACKET.md and docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md with exact files changed, commands run, test results, and the next bounded prompt.
+Continue the DCS Recursive Forge Workflow for F:\projects\game-nanny\thread-thinker. Re-read docs/dcs/DCS_HANDOFF_PACKET.md, docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md, SPEC.md, HANDOFF.md, app.js, and puzzles.js. Run a bounded DCS-3 starter-pack completion pass only: add 1 to 3 more hand-authored puzzles to reach at least 5 total starter puzzles, keep the same plain HTML/CSS/JS structure, and make only small playability fixes needed by testing. Do not add procedural generation, an editor, scoring, timers, save systems, story, DCS-5 visuals, DCS-6 agents, or DCS-7 automation. Verify every puzzle starts tangled, every known solution reaches zero crossings, reset works per puzzle, Next remains solve-gated, the final Done state does not advance, and crossing detection still skips shared endpoints. Update docs/dcs/DCS_HANDOFF_PACKET.md, docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md, and progress.md with exact files changed, commands run, test results, and the next bounded prompt.
 ```

@@ -14,3 +14,15 @@ Original prompt: Continue the DCS Recursive Forge Workflow using F:\toakezg\work
 - Ran a custom Playwright verification script. Results: initial crossings 3, crossing case 1, non-crossing case 0, shared-endpoint case 0, dragging to known solution reaches 0 crossings and solved state, reset restores 3 crossings and original B position, no browser console errors.
 - Added `docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md` and updated `docs/dcs/DCS_HANDOFF_PACKET.md`.
 - Next TODO: add 3 to 5 hand-authored puzzles and a simple next-puzzle flow, then rerun verification per puzzle.
+
+## 2026-05-10 DCS-3 Content Extension Pass
+
+- Re-read DCS handoff, DCS-3 operations note, SPEC.md, HANDOFF.md, index.html, app.js, and puzzles.js.
+- Added three more hand-authored puzzles to `puzzles.js`: `split-focus`, `branch-knot`, and `five-point-thought`.
+- Updated `app.js` so the status text shows puzzle progress, Next unlocks only when solved, Next advances to the next puzzle, and the final puzzle shows Done disabled after solve.
+- Confirmed `http://127.0.0.1:8765/index.html` still returns HTTP 200 from the local Python static server.
+- Ran the develop-web-game Playwright client after the extension and inspected `test-artifacts/content-extension-initial/shot-0.png`.
+- Ran a custom all-puzzle Playwright verification script. Results: all 4 puzzles start tangled; known solution drags solve every puzzle to 0 crossings; reset restores each puzzle; Next is blocked before solve; Next advances only after solve; final Done does not advance; crossing case 1, non-crossing case 0, shared-endpoint case 0; no browser console errors.
+- Ran a mobile viewport screenshot check at 390x760. Result: no console errors, status text and controls fit, canvas remains visible.
+- Updated `docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md` and `docs/dcs/DCS_HANDOFF_PACKET.md` with the content-extension results.
+- Next TODO: add 1 to 3 more hand-authored puzzles to reach at least 5 total starter puzzles, or run a DCS-4 workflow/skill reflection now that two DCS-3 passes have produced evidence.

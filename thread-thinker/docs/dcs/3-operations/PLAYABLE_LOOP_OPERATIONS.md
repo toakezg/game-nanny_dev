@@ -2,9 +2,9 @@
 
 ## Operation Purpose
 
-This DCS-3 pass converts the evidence-backed playable loop node into the smallest working plain web prototype.
+This DCS-3 note tracks the playable loop operations that convert the evidence-backed node into a working plain web prototype.
 
-The operation stays bounded to one hand-authored puzzle, draggable nodes, visible edges, live crossing detection, a crossing counter, reset, and solved feedback at zero crossings.
+The operation stays bounded to hand-authored puzzles, draggable nodes, visible edges, live crossing detection, a crossing counter, reset, solved feedback at zero crossings, and a simple solve-gated next-puzzle flow.
 
 ## Source Evidence
 
@@ -22,7 +22,7 @@ The operation stays bounded to one hand-authored puzzle, draggable nodes, visibl
 | `index.html` | Static shell for status, controls, and one canvas board. |
 | `styles.css` | Calm, readable one-screen layout and canvas sizing. |
 | `puzzles.js` | Hand-authored puzzle data with start and known solution coordinates. |
-| `app.js` | Canvas rendering, pointer dragging, crossing detection, reset, solved state, and test hooks. |
+| `app.js` | Canvas rendering, pointer dragging, crossing detection, reset, solved state, next-puzzle flow, and test hooks. |
 | `progress.md` | Continuation notes, tool setup findings, and next-agent TODOs. |
 
 ## Runtime Map
@@ -39,7 +39,9 @@ flowchart TD
     H --> I{Crossings equal zero?}
     I -- No --> E
     I -- Yes --> J[Show solved feedback]
-    K[Reset button] --> C
+    J --> K[Enable Next when another puzzle exists]
+    K --> L[Load next hand-authored puzzle]
+    M[Reset button] --> C
 ```
 
 ## Crossing Detector Contract
@@ -47,8 +49,18 @@ flowchart TD
 - Segment pairs are compared by edge.
 - Edge pairs sharing an endpoint are skipped.
 - Intersections inside both segments count as crossings.
-- The current starter puzzle begins with 3 crossings.
-- The known solution layout has 0 crossings.
+- Each current puzzle starts with at least 3 crossings.
+- Each known solution layout has 0 crossings.
+- Next-puzzle flow stays locked until the current puzzle reaches 0 crossings.
+
+## Current Puzzle Set
+
+| Puzzle | Start Crossings | Known Solution Crossings | Next After Solve |
+| --- | ---: | ---: | --- |
+| `first-tangle` | 3 | 0 | Enabled |
+| `split-focus` | 13 | 0 | Enabled |
+| `branch-knot` | 4 | 0 | Enabled |
+| `five-point-thought` | 5 | 0 | Final puzzle, Done disabled |
 
 ## Verification Commands And Results
 
@@ -60,6 +72,9 @@ flowchart TD
 | `Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8765/index.html` | Passed with HTTP 200. |
 | `node C:\Users\natha\.codex\skills\develop-web-game\scripts\web_game_playwright_client.js ...` | Passed after installing the skill-local Playwright package and Chromium browser. Captured `test-artifacts/initial/shot-0.png` and `state-0.json`. |
 | Custom Playwright drag/evaluate script | Passed: initial crossings 3, solved crossings 0, reset crossings 3, shared endpoint case 0, crossing case 1, non-crossing case 0, no browser console errors. |
+| `node C:\Users\natha\.codex\skills\develop-web-game\scripts\web_game_playwright_client.js --url http://127.0.0.1:8765/index.html --actions-json ... --screenshot-dir .\test-artifacts\content-extension-initial` | Passed after the content extension and captured the updated initial puzzle state. |
+| Custom all-puzzle Playwright drag/evaluate script | Passed: all 4 puzzles start tangled, each known solution reaches 0 crossings by dragging, reset restores each puzzle, Next is blocked before solve, Next advances only after solve, final Done does not advance, shared-endpoint skip still returns 0, no browser console errors. |
+| Mobile viewport Playwright screenshot at 390x760 | Passed: no console errors, status text and controls fit, canvas remains visible. Captured `test-artifacts/content-extension-mobile.png`. |
 
 ## Workflow Weak Points After This Run
 
@@ -67,7 +82,8 @@ flowchart TD
 - The web-game verification skill required Playwright and Chromium setup before it could run. A future DCS skill should separate project dependencies from external test-tool dependencies.
 - DCS-3 operations worked well when the DCS-2 node had explicit inputs, outputs, and tests. The workflow should make that DCS-2-to-DCS-3 bridge mandatory before implementation.
 - The handoff packet needs a stable convention for recording verification commands, tool setup failures, and created runtime files.
+- Content extension exposed a useful DCS skill rule: when a node has content data and runtime logic, test both the data contract and the UI flow. Here, puzzle data and Next gating both needed explicit verification.
 
 ## DCS-3 Gate
 
-DCS-3 is complete for the first playable loop. The next bounded project pass should add 3 to 5 hand-authored puzzles and a simple next-puzzle flow, then rerun the same verification pattern.
+DCS-3 is complete for the first playable loop and a small content-extension pass. The next bounded project pass should either add 1 to 3 more puzzles to reach the lower v1 starter-puzzle target or run a DCS-4 reflection focused on turning the DCS workflow into a skill.

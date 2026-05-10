@@ -38,6 +38,9 @@
 
   function loadPuzzle(index) {
     const puzzle = puzzles[index];
+    if (!puzzle) {
+      return false;
+    }
     state.puzzleIndex = index;
     state.nodes = cloneNodes(puzzle.nodes);
     state.edges = puzzle.edges.map((edge) => edge.slice());
@@ -45,6 +48,7 @@
     state.hoverNodeId = null;
     updateCrossings();
     render();
+    return true;
   }
 
   function resetPuzzle() {
@@ -56,6 +60,21 @@
     state.hoverNodeId = null;
     updateCrossings();
     render();
+  }
+
+  function currentPuzzle() {
+    return puzzles[state.puzzleIndex];
+  }
+
+  function isLastPuzzle() {
+    return state.puzzleIndex >= puzzles.length - 1;
+  }
+
+  function nextPuzzle() {
+    if (!state.solved || isLastPuzzle()) {
+      return false;
+    }
+    return loadPuzzle(state.puzzleIndex + 1);
   }
 
   function nodeById(id) {
@@ -150,11 +169,14 @@
   function updateCrossings() {
     state.crossings = countCrossings(state.edges, nodeById);
     state.solved = state.crossings.length === 0;
+    const puzzle = currentPuzzle();
+    const prefix = `Puzzle ${state.puzzleIndex + 1}/${puzzles.length}: ${puzzle.title}.`;
     crossingCountEl.textContent = String(state.crossings.length);
     statusTextEl.textContent = state.solved
-      ? "Solved. The thread web has no crossings."
-      : "Drag nodes until no thread crossings remain.";
-    nextButton.disabled = true;
+      ? `${prefix} Solved. The thread web has no crossings.`
+      : `${prefix} Drag nodes until no thread crossings remain.`;
+    nextButton.disabled = !state.solved || isLastPuzzle();
+    nextButton.textContent = isLastPuzzle() ? "Done" : "Next";
   }
 
   function drawBackground() {
@@ -308,9 +330,13 @@
   function renderGameToText() {
     return JSON.stringify({
       coordinate_system: "canvas pixels, origin top-left, x right, y down",
-      puzzle_id: puzzles[state.puzzleIndex].id,
+      puzzle_id: currentPuzzle().id,
+      puzzle_title: currentPuzzle().title,
+      puzzle_index: state.puzzleIndex,
+      puzzle_total: puzzles.length,
       crossings: state.crossings.length,
       solved: state.solved,
+      next_enabled: !nextButton.disabled,
       selected_node: state.selectedNodeId,
       nodes: state.nodes.map((node) => ({
         id: node.id,
@@ -326,6 +352,7 @@
   canvas.addEventListener("pointerup", handlePointerUp);
   canvas.addEventListener("pointercancel", handlePointerUp);
   resetButton.addEventListener("click", resetPuzzle);
+  nextButton.addEventListener("click", nextPuzzle);
 
   window.render_game_to_text = renderGameToText;
   window.advanceTime = function () {
@@ -336,6 +363,7 @@
     edgesShareEndpoint,
     loadPuzzle,
     moveToSolution,
+    nextPuzzle,
     resetPuzzle,
     segmentsIntersect,
     setNodePosition,
