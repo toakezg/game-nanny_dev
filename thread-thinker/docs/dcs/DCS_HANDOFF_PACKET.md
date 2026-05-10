@@ -36,6 +36,15 @@
 - `puzzles.js`
 - `app.js`
 - `progress.md`
+- `docs/core/README.md`
+- `docs/core/CODEX_START.md`
+- `docs/core/SYSTEM.md`
+- `docs/core/THREAD_MAP.md`
+- `docs/core/PLAN.md`
+- `docs/core/TASKS.md`
+- `docs/core/CHANGELOG.md`
+- `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md`
+- `C:\Users\natha\.codex\skills\dcs-recursive-forge\agents\openai.yaml`
 
 ## Coordinate Map
 
@@ -92,6 +101,11 @@ flowchart TD
 - A second mobile viewport screenshot at 390x760 confirmed the six-puzzle build still fits without overlap.
 - `docs/dcs/4-reflection/DCS_RECURSIVE_FORGE_SKILL_READINESS.md` reviews the completed DCS-0 through DCS-3 run as evidence for a future `dcs-recursive-forge` skill.
 - No gameplay code was changed during the DCS-4 skill-readiness pass.
+- The first local `dcs-recursive-forge` skill draft was created under `C:\Users\natha\.codex\skills\dcs-recursive-forge`.
+- `docs/core` now contains a project coordination layer adapted from the neutral `project-pack` model.
+- Skill validation command `python C:\Users\natha\.codex\skills\.system\skill-creator\scripts\quick_validate.py C:\Users\natha\.codex\skills\dcs-recursive-forge` returned `Skill is valid!`.
+- `git diff -- app.js puzzles.js index.html styles.css` returned no gameplay file diffs from this pass.
+- No Thread Thinker gameplay code or puzzle data was changed during the skill draft/core docs pass.
 
 ## DCS-3 Operation Summary
 
@@ -111,5 +125,5 @@ Current puzzle set:
 ## Best Next Prompt
 
 ```text
-Use the skill-creator workflow to draft a new local Codex skill named dcs-recursive-forge from the evidence in F:\projects\game-nanny\thread-thinker\docs\dcs\4-reflection\DCS_RECURSIVE_FORGE_SKILL_READINESS.md and the workflow source at F:\toakezg\workflows\dcs-recursive-forge.md. Do not modify the Thread Thinker gameplay code. Ask before writing outside the approved skill location. Create only the first skill draft: SKILL.md plus optional references if needed. Keep the skill concise, include trigger wording in the frontmatter description, include layer gates, skip rules, output-location rules, verification modes, and bounded prompt templates. Run the skill validation script if available, then report exact files created and the next forward-test prompt.
+Forward-test the local `dcs-recursive-forge` skill on a small docs-only target. Use the skill from `C:\Users\natha\.codex\skills\dcs-recursive-forge`. Pick one real project or folder with existing notes but no current DCS packet, inspect source files first, write only under that target's `docs/dcs`, and run only DCS-0 seed, DCS-1 core, selected DCS-2 expansion, and DCS-4 reflection. Do not enter DCS-3 operations, DCS-5 visuals, DCS-6 agents, or DCS-7 automation. Verify every output against source evidence, update/create a DCS handoff packet, record weak points in the skill behavior, and stop with the next bounded prompt. If using cycle mode, use `--cycle 1` only for this first forward test.
 ```

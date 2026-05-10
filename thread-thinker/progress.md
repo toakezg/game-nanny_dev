@@ -47,3 +47,15 @@ Original prompt: Continue the DCS Recursive Forge Workflow using F:\toakezg\work
 - Updated `docs/dcs/DCS_HANDOFF_PACKET.md` to point the next pass toward a first `dcs-recursive-forge` skill draft.
 - No gameplay code or puzzle data was changed in this DCS-4 pass.
 - Next TODO: draft the first local Codex skill from the skill-readiness note, or run a narrow playtest-polish pass only if specific player friction is reported.
+
+## 2026-05-10 Skill Draft And Core Docs Pass
+
+- Used the `skill-creator` workflow to initialize `C:\Users\natha\.codex\skills\dcs-recursive-forge`.
+- Corrected the workflow source path to `F:\toakezg\workflows\dcs-recursive-forge-workflow.md`; the shorter `dcs-recursive-forge.md` path was not present.
+- Replaced the generated skill template with a concise first `SKILL.md` covering target resolution, output shape, skip rules, layer gates, verification modes, bounded prompt templates, and `--cycle` mode.
+- Fixed `agents/openai.yaml` so its default prompt invokes `$dcs-recursive-forge`.
+- Inspected the neutral `project-pack` under `F:\vaultforge\vaultforge-icon\pack\project-pack` and adapted its root-docs model into `docs/core`.
+- Added `docs/core/README.md`, `CODEX_START.md`, `SYSTEM.md`, `THREAD_MAP.md`, `PLAN.md`, `TASKS.md`, and `CHANGELOG.md`.
+- Ran `python C:\Users\natha\.codex\skills\.system\skill-creator\scripts\quick_validate.py C:\Users\natha\.codex\skills\dcs-recursive-forge`; result: `Skill is valid!`.
+- Ran `git diff -- app.js puzzles.js index.html styles.css`; result: no gameplay file diffs from this pass.
+- No Thread Thinker gameplay code or puzzle data was changed in this pass.

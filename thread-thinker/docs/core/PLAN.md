@@ -1,0 +1,24 @@
+# Plan
+
+## Current Direction
+
+Keep Thread Thinker small, playable, and verifiable while using the DCS evidence trail to create a reusable `dcs-recursive-forge` skill.
+
+## Near-Term Path
+
+1. Draft the local `dcs-recursive-forge` skill.
+2. Validate the skill structure.
+3. Forward-test the skill on a docs-only target and one implementation-ready node.
+4. Only return to gameplay if user playtesting identifies concrete friction.
+
+## Watchpoints
+
+- Do not let DCS workflow work mutate runtime code.
+- Do not let gameplay polish turn into a broader puzzle platform.
+- Keep generated/cache folders out of DCS evidence scans.
+- Keep handoff packets short enough to guide the next pass.
+- Keep skill text concise; move detail into references only when it is repeatedly needed.
+
+## Forward Look
+
+If the skill validates, the next work is forward-testing and tightening. If playtesting finds friction, run a bounded gameplay-polish pass with browser verification.
