@@ -56,3 +56,9 @@ Skill work may use Thread Thinker as evidence but should not alter gameplay code
 ## Scope Guardrails
 
 Do not add procedural generation, puzzle editor, scoring, timers, save systems, story, audio, DCS-5 visuals, DCS-6 agents, or DCS-7 automation unless the user explicitly asks and the relevant gate passes.
+
+When DCS-5, DCS-6, or DCS-7 are explicitly opened, prefer the smallest project-local form first:
+
+- DCS-5 as visual diagnostics that clarify existing game truth.
+- DCS-6 as deterministic local helper roles before external agents.
+- DCS-7 as in-memory feedback loops before persistence or background automation.

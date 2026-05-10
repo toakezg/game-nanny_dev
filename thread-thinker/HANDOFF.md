@@ -7,8 +7,10 @@ The goal for the next thread is not more ideation. The goal is to build a small,
 
 ## Current State
 - `SPEC.md` exists and is the source of truth for v1 scope.
-- `.venv/` exists and is usable.
-- No game code scaffold exists yet.
+- A plain HTML/CSS/JS playable prototype exists in `index.html`, `styles.css`, `app.js`, and `puzzles.js`.
+- The starter pack currently has six hand-authored puzzles.
+- The game has draggable nodes, visible edges, live crossing detection, reset, solved feedback, solve-gated next flow, final Done behavior, visual crossing markers, deterministic helper roles, and a session-local cycle log.
+- `.venv/` exists but has previously pointed at a missing Python path on this machine. Use system `python` for the local static server if the project-local interpreter fails.
 - `.tmp/` and `.pip-cache/` are leftover bootstrap folders from venv setup. They are safe to ignore and already covered by `.gitignore`.
 
 ## What Was Already Decided
@@ -101,11 +103,9 @@ The next thread should aim to finish when all of this is true:
 - there is a clear note on how to run it
 
 ## Immediate Next Task
-Start implementation in this folder.
+Continue in small verified passes.
 
-Do this in order:
-1. Choose the minimal runtime path.
-2. Scaffold the smallest playable app shell.
-3. Implement one puzzle with real drag + crossing detection.
-4. Verify that solving to zero crossings works.
-5. Only then decide whether to add a second puzzle or tidy presentation.
+Good next options:
+1. Refine the DCS workflow/skill wording based on the DCS-5/6/7 cycle.
+2. Run a narrow playtest-polish pass if the insight panel or helper wording feels noisy.
+3. Add a manual diagnostics-copy button only if more DCS-7 playtest evidence is needed.

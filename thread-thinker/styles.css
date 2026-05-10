@@ -6,6 +6,8 @@
   --muted: #68736d;
   --line: #5f7e8c;
   --line-crossing: #c7504f;
+  --warn: #9f3f45;
+  --gold: #c49134;
   --node: #fff6c7;
   --node-stroke: #2f5d62;
   --node-active: #f2c96d;
@@ -99,6 +101,13 @@ button:disabled {
   cursor: default;
 }
 
+.play-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+  gap: 14px;
+  align-items: start;
+}
+
 #gameCanvas {
   display: block;
   width: 100%;
@@ -107,6 +116,62 @@ button:disabled {
   border: 1px solid #d7d1bf;
   background: var(--panel);
   touch-action: none;
+}
+
+.insight-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.insight-panel section {
+  border: 1px solid #d7d1bf;
+  background: var(--panel);
+  padding: 12px;
+}
+
+.insight-panel h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.insight-panel p,
+.helper-list,
+.cycle-log {
+  font-size: 13px;
+  line-height: 1.42;
+}
+
+.helper-list {
+  display: grid;
+  gap: 9px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.helper-list li {
+  display: grid;
+  gap: 2px;
+}
+
+.helper-list strong {
+  color: var(--accent-dark);
+  font-size: 12px;
+}
+
+.helper-list span {
+  color: var(--muted);
+}
+
+.cycle-log {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.cycle-log li + li {
+  margin-top: 6px;
 }
 
 @media (max-width: 720px) {
@@ -123,5 +188,9 @@ button:disabled {
   .controls {
     width: 100%;
     justify-content: flex-start;
+  }
+
+  .play-area {
+    grid-template-columns: 1fr;
   }
 }

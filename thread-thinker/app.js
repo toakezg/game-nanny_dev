@@ -7,9 +7,15 @@
   const statusTextEl = document.getElementById("statusText");
   const resetButton = document.getElementById("resetButton");
   const nextButton = document.getElementById("nextButton");
+  const crossingMapText = document.getElementById("crossingMapText");
+  const observerText = document.getElementById("observerText");
+  const nudgerText = document.getElementById("nudgerText");
+  const verifierText = document.getElementById("verifierText");
+  const cycleLogEl = document.getElementById("cycleLog");
 
   const NODE_RADIUS = 24;
   const BOARD_PADDING = 34;
+  const MAX_LOG_ENTRIES = 5;
   const puzzles = window.THREAD_THINKER_PUZZLES || [];
   const state = {
     puzzleIndex: 0,
@@ -20,6 +26,11 @@
     hoverNodeId: null,
     dragOffsetX: 0,
     dragOffsetY: 0,
+    dragStartCrossings: 0,
+    dragCount: 0,
+    bestCrossings: 0,
+    cycleLog: [],
+    solvedLogged: false,
     solved: false
   };
 
@@ -46,7 +57,14 @@
     state.edges = puzzle.edges.map((edge) => edge.slice());
     state.selectedNodeId = null;
     state.hoverNodeId = null;
+    state.dragStartCrossings = 0;
+    state.dragCount = 0;
+    state.cycleLog = [];
+    state.solvedLogged = false;
     updateCrossings();
+    state.bestCrossings = state.crossings.length;
+    logCycle(`Loaded ${puzzle.title} with ${state.crossings.length} crossings.`);
+    updateInsightPanel();
     render();
     return true;
   }
@@ -58,7 +76,13 @@
     }
     state.selectedNodeId = null;
     state.hoverNodeId = null;
+    state.dragStartCrossings = 0;
+    state.dragCount = 0;
+    state.solvedLogged = false;
     updateCrossings();
+    state.bestCrossings = state.crossings.length;
+    logCycle(`Reset ${currentPuzzle().title} to ${state.crossings.length} crossings.`);
+    updateInsightPanel();
     render();
   }
 
@@ -79,6 +103,11 @@
 
   function nodeById(id) {
     return state.nodes.find((node) => node.id === id);
+  }
+
+  function nodeLabel(id) {
+    const node = nodeById(id);
+    return node ? node.label : id;
   }
 
   function getPointerPosition(event) {
@@ -166,9 +195,122 @@
     return crossings;
   }
 
+  function lineIntersectionPoint(a, b, c, d) {
+    const denominator = (a.x - b.x) * (c.y - d.y) - (a.y - b.y) * (c.x - d.x);
+    if (Math.abs(denominator) < 0.000001) {
+      return null;
+    }
+    const left = a.x * b.y - a.y * b.x;
+    const right = c.x * d.y - c.y * d.x;
+    return {
+      x: (left * (c.x - d.x) - (a.x - b.x) * right) / denominator,
+      y: (left * (c.y - d.y) - (a.y - b.y) * right) / denominator
+    };
+  }
+
+  function crossingDetails() {
+    return state.crossings
+      .map(([edgeA, edgeB]) => {
+        const a = nodeById(edgeA[0]);
+        const b = nodeById(edgeA[1]);
+        const c = nodeById(edgeB[0]);
+        const d = nodeById(edgeB[1]);
+        const point = a && b && c && d ? lineIntersectionPoint(a, b, c, d) : null;
+        return {
+          edgeA,
+          edgeB,
+          x: point ? point.x : null,
+          y: point ? point.y : null
+        };
+      })
+      .filter((detail) => detail.x !== null && detail.y !== null);
+  }
+
+  function formatEdge(edge) {
+    return `${nodeLabel(edge[0])}-${nodeLabel(edge[1])}`;
+  }
+
+  function edgeCrossingCounts() {
+    const counts = new Map();
+    for (const [edgeA, edgeB] of state.crossings) {
+      for (const edge of [edgeA, edgeB]) {
+        const key = edge.join("-");
+        counts.set(key, {
+          edge,
+          count: (counts.get(key)?.count || 0) + 1
+        });
+      }
+    }
+    return Array.from(counts.values()).sort((a, b) => b.count - a.count);
+  }
+
+  function nodeCrossingCounts() {
+    const counts = new Map();
+    for (const { edge, count } of edgeCrossingCounts()) {
+      for (const id of edge) {
+        counts.set(id, (counts.get(id) || 0) + count);
+      }
+    }
+    return Array.from(counts.entries())
+      .map(([id, count]) => ({ id, count }))
+      .sort((a, b) => b.count - a.count);
+  }
+
+  function logCycle(message) {
+    state.cycleLog.unshift(message);
+    state.cycleLog = state.cycleLog.slice(0, MAX_LOG_ENTRIES);
+    updateCycleLog();
+  }
+
+  function updateCycleLog() {
+    if (!cycleLogEl) {
+      return;
+    }
+    cycleLogEl.innerHTML = "";
+    for (const entry of state.cycleLog) {
+      const item = document.createElement("li");
+      item.textContent = entry;
+      cycleLogEl.appendChild(item);
+    }
+  }
+
+  function updateInsightPanel() {
+    const details = crossingDetails();
+    const firstCrossing = details[0];
+    const topEdge = edgeCrossingCounts()[0];
+    const topNode = nodeCrossingCounts()[0];
+
+    if (crossingMapText) {
+      crossingMapText.textContent = firstCrossing
+        ? `First crossing: ${formatEdge(firstCrossing.edgeA)} with ${formatEdge(firstCrossing.edgeB)} near ${Math.round(firstCrossing.x)}, ${Math.round(firstCrossing.y)}.`
+        : "No crossings remain on the current board.";
+    }
+
+    if (observerText) {
+      observerText.textContent = state.solved
+        ? "The board is planar right now; no crossing markers are active."
+        : `${state.crossings.length} crossings visible. ${topEdge ? `${formatEdge(topEdge.edge)} is involved ${topEdge.count} time(s).` : ""}`;
+    }
+
+    if (nudgerText) {
+      nudgerText.textContent = topNode
+        ? `Try nudging node ${nodeLabel(topNode.id)}; it touches the most crossed threads.`
+        : "No nudge needed. The current layout is solved.";
+    }
+
+    if (verifierText) {
+      verifierText.textContent = state.solved
+        ? isLastPuzzle()
+          ? "Solved. This is the final starter puzzle."
+          : "Solved. Next is unlocked."
+        : `Best this attempt: ${state.bestCrossings}. Drags this attempt: ${state.dragCount}.`;
+    }
+  }
+
   function updateCrossings() {
     state.crossings = countCrossings(state.edges, nodeById);
     state.solved = state.crossings.length === 0;
+    state.bestCrossings = Math.min(state.bestCrossings, state.crossings.length);
     const puzzle = currentPuzzle();
     const prefix = `Puzzle ${state.puzzleIndex + 1}/${puzzles.length}: ${puzzle.title}.`;
     crossingCountEl.textContent = String(state.crossings.length);
@@ -177,6 +319,7 @@
       : `${prefix} Drag nodes until no thread crossings remain.`;
     nextButton.disabled = !state.solved || isLastPuzzle();
     nextButton.textContent = isLastPuzzle() ? "Done" : "Next";
+    updateInsightPanel();
   }
 
   function drawBackground() {
@@ -223,6 +366,21 @@
     }
   }
 
+  function drawCrossingMarkers() {
+    if (state.solved) {
+      return;
+    }
+    for (const detail of crossingDetails()) {
+      ctx.save();
+      ctx.translate(detail.x, detail.y);
+      ctx.rotate(Math.PI / 4);
+      ctx.strokeStyle = "#9f3f45";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(-19, -19, 38, 38);
+      ctx.restore();
+    }
+  }
+
   function drawNodes() {
     for (const node of state.nodes) {
       const active = state.selectedNodeId === node.id || state.hoverNodeId === node.id;
@@ -264,6 +422,7 @@
     drawBackground();
     drawEdges();
     drawNodes();
+    drawCrossingMarkers();
     drawSolvedBanner();
   }
 
@@ -276,6 +435,7 @@
     state.selectedNodeId = node.id;
     state.dragOffsetX = node.x - pos.x;
     state.dragOffsetY = node.y - pos.y;
+    state.dragStartCrossings = state.crossings.length;
     canvas.setPointerCapture(event.pointerId);
     render();
   }
@@ -301,9 +461,20 @@
 
   function handlePointerUp(event) {
     if (state.selectedNodeId) {
+      const movedNodeId = state.selectedNodeId;
+      const before = state.dragStartCrossings;
       state.selectedNodeId = null;
       canvas.releasePointerCapture(event.pointerId);
       updateCrossings();
+      state.dragCount += 1;
+      const after = state.crossings.length;
+      const delta = after - before;
+      const direction = delta < 0 ? "improved" : delta > 0 ? "added crossings" : "held steady";
+      logCycle(`Moved ${nodeLabel(movedNodeId)}: ${before} to ${after}, ${direction}.`);
+      if (state.solved && !state.solvedLogged) {
+        logCycle(`Solved ${currentPuzzle().title} after ${state.dragCount} drag(s).`);
+        state.solvedLogged = true;
+      }
       render();
     }
   }
@@ -335,9 +506,22 @@
       puzzle_index: state.puzzleIndex,
       puzzle_total: puzzles.length,
       crossings: state.crossings.length,
+      crossing_details: crossingDetails().map((detail) => ({
+        edges: [formatEdge(detail.edgeA), formatEdge(detail.edgeB)],
+        x: Math.round(detail.x),
+        y: Math.round(detail.y)
+      })),
       solved: state.solved,
       next_enabled: !nextButton.disabled,
       selected_node: state.selectedNodeId,
+      drag_count: state.dragCount,
+      best_crossings: state.bestCrossings,
+      helpers: {
+        observer: observerText ? observerText.textContent : "",
+        nudger: nudgerText ? nudgerText.textContent : "",
+        verifier: verifierText ? verifierText.textContent : ""
+      },
+      cycle_log: state.cycleLog.slice(),
       nodes: state.nodes.map((node) => ({
         id: node.id,
         x: Math.round(node.x),

@@ -10,9 +10,10 @@ Use this file to route work before editing.
 | DCS skill work | `docs/dcs/4-reflection/DCS_RECURSIVE_FORGE_SKILL_READINESS.md` | `C:\Users\natha\.codex\skills\dcs-recursive-forge` | Do not change gameplay code. |
 | Core project docs | `docs/core/README.md`, this file | `docs/core/` | Keep docs truthful and concise. |
 | Playtest polish | `SPEC.md`, latest test artifacts, user feedback | Runtime files and docs if needed | Only fix specific friction. |
+| DCS-5/6/7 cycle | DCS handoff, layer notes, runtime files | Runtime files and `docs/dcs/5-visual`, `6-agents`, `7-living-system` | Enter only with explicit user approval and browser verification. |
 
 ## Current Active Threads
 
 - Playable prototype: six-puzzle starter pack is verified.
-- DCS workflow: ready for first `dcs-recursive-forge` skill draft.
+- DCS workflow: first `dcs-recursive-forge` skill draft exists and needs higher-layer cycle refinement.
 - Core docs: initial `project-pack`-style coordination layer has been adapted.

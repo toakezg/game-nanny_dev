@@ -9,8 +9,8 @@
 - Workflow: `F:\toakezg\workflows\dcs-recursive-forge-workflow.md`
 - Source project: `F:\projects\game-nanny`
 - Selected target: Thread Thinker prototype
-- Layers run: DCS-0, DCS-1, selected DCS-2, DCS-3 playable loop operations, DCS-4
-- Layers intentionally skipped: DCS-5, DCS-6, DCS-7
+- Layers run: DCS-0, DCS-1, selected DCS-2, DCS-3 playable loop operations, DCS-4, bounded DCS-5, bounded DCS-6, bounded DCS-7
+- Layers intentionally skipped: external DCS-6 agent orchestration, persistent DCS-7 automation, procedural generation, editor systems, scoring, timers, save systems, story, and audio
 
 ## Source Evidence
 
@@ -45,6 +45,10 @@
 - `docs/core/CHANGELOG.md`
 - `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md`
 - `C:\Users\natha\.codex\skills\dcs-recursive-forge\agents\openai.yaml`
+- `docs/dcs/4-reflection/DCS_5_6_7_CYCLE_REVIEW.md`
+- `docs/dcs/5-visual/VISUAL_INTELLIGENCE_PASS_001.md`
+- `docs/dcs/6-agents/HELPER_ROLES_PASS_001.md`
+- `docs/dcs/7-living-system/CYCLE_LOG_PASS_001.md`
 
 ## Coordinate Map
 
@@ -55,7 +59,10 @@
 - Win condition: zero crossings.
 - Content path: one puzzle first, now 6 total, then optional polish or 7 to 10 later.
 - Build path: plain HTML/CSS/JS unless a real blocker appears.
-- Guardrail: no generator, editor, story, scoring layer, platform thinking, or heavy polish in v1.
+- DCS-5 expression: visual crossing markers plus Crossing Map text.
+- DCS-6 expression: deterministic helper roles named Observer, Nudger, and Verifier.
+- DCS-7 expression: session-local cycle log and attempt diagnostics.
+- Guardrail: no generator, editor, story, scoring layer, save system, external agents, persistent automation, platform thinking, or heavy polish in v1.
 
 ## Layer Status
 
@@ -66,9 +73,9 @@
 | DCS-2 Expansion | Run for playable loop only | The core loop is the only node that should be expanded before implementation. |
 | DCS-3 Operations | Run for playable loop and starter-pack completion | The prototype now has 6 hand-authored puzzles, drag interaction, live crossing detection, reset, solved feedback, solve-gated next flow, final Done behavior, and verification evidence. |
 | DCS-4 Reflection | Run | The run produced workflow weak-point analysis and a skill-readiness review for `dcs-recursive-forge`. |
-| DCS-5 Visual | Skipped | Mermaid maps were included, but no separate visual intelligence pass is needed yet. |
-| DCS-6 Agents | Skipped | The project is too small for multi-agent ownership. |
-| DCS-7 Living System | Skipped | No repeated maintenance loop exists yet. |
+| DCS-5 Visual | Run as bounded gameplay slice | Crossing markers and Crossing Map panel clarify the existing crossing truth without adding decorative systems. |
+| DCS-6 Agents | Run as bounded deterministic helper slice | Observer, Nudger, and Verifier are local helper roles derived from board geometry, not external agents. |
+| DCS-7 Living System | Run as bounded session-local loop | Cycle Log records current attempt events in memory without persistence, save systems, or background automation. |
 
 ## DCS Run Mermaid Map
 
@@ -81,8 +88,11 @@ flowchart TD
     E --> F[DCS-3 Playable Loop Operations]
     F --> G[Static HTML/CSS/JS prototype]
     G --> H[Playwright and geometry verification]
-    H --> I[Updated handoff packet]
-    I --> J[Next prompt: DCS-4 workflow skill reflection]
+    H --> I[DCS-5 crossing markers and map]
+    I --> J[DCS-6 deterministic helpers]
+    J --> K[DCS-7 session cycle log]
+    K --> L[DCS-4 cycle review]
+    L --> M[Updated handoff packet]
 ```
 
 ## Verified Output
@@ -106,6 +116,12 @@ flowchart TD
 - Skill validation command `python C:\Users\natha\.codex\skills\.system\skill-creator\scripts\quick_validate.py C:\Users\natha\.codex\skills\dcs-recursive-forge` returned `Skill is valid!`.
 - `git diff -- app.js puzzles.js index.html styles.css` returned no gameplay file diffs from this pass.
 - No Thread Thinker gameplay code or puzzle data was changed during the skill draft/core docs pass.
+- DCS-5/6/7 were entered only after explicit user approval to continue building the game and touch gameplay code.
+- `node --check app.js` passed after the DCS-5/6/7 runtime changes.
+- The develop-web-game Playwright client captured `test-artifacts/dcs-5-6-7-initial-v2/shot-0.png`; visual inspection confirmed crossing markers are visible on the board.
+- Custom Playwright verification captured `test-artifacts/dcs-5-6-7-verify-v2/full-initial.png` and `full-solved.png`; results: initial crossings 3, crossing details length 3, helper text present, load log present, dragged known solution reaches 0 crossings, Next unlocks after solve, reset restores 3 crossings, shared-endpoint skip returns 0, one solved log entry, and no browser console errors.
+- Mobile viewport verification at 390x760 captured `test-artifacts/dcs-5-6-7-mobile.png`; result: no browser console errors, no horizontal overflow, canvas and insight panel are visible.
+- All six starter puzzles still start tangled, all known solutions still reach 0 crossings, reset restores each puzzle's start crossings, crossing details match start crossings, and shared-endpoint crossing skip remains intact.
 
 ## DCS-3 Operation Summary
 
@@ -125,5 +141,5 @@ Current puzzle set:
 ## Best Next Prompt
 
 ```text
-Forward-test the local `dcs-recursive-forge` skill on a small docs-only target. Use the skill from `C:\Users\natha\.codex\skills\dcs-recursive-forge`. Pick one real project or folder with existing notes but no current DCS packet, inspect source files first, write only under that target's `docs/dcs`, and run only DCS-0 seed, DCS-1 core, selected DCS-2 expansion, and DCS-4 reflection. Do not enter DCS-3 operations, DCS-5 visuals, DCS-6 agents, or DCS-7 automation. Verify every output against source evidence, update/create a DCS handoff packet, record weak points in the skill behavior, and stop with the next bounded prompt. If using cycle mode, use `--cycle 1` only for this first forward test.
+Continue Thread Thinker inside F:\projects\game-nanny\thread-thinker. Re-read docs/core, docs/dcs/DCS_HANDOFF_PACKET.md, docs/dcs/4-reflection/DCS_5_6_7_CYCLE_REVIEW.md, docs/dcs/5-visual/VISUAL_INTELLIGENCE_PASS_001.md, docs/dcs/6-agents/HELPER_ROLES_PASS_001.md, docs/dcs/7-living-system/CYCLE_LOG_PASS_001.md, SPEC.md, HANDOFF.md, app.js, and styles.css. Run a bounded DCS-4 workflow refinement pass only. Do not change gameplay code unless verification reveals a bug. Update the local dcs-recursive-forge skill draft with higher-layer cycle guidance: explicit user approval, touch-back to DCS-1/2/3, DCS-5 as visual diagnostics, DCS-6 as deterministic local roles before agents, and DCS-7 as in-memory loops before persistence. Run the skill validation script and update the handoff packet with exact results.
 ```

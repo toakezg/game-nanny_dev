@@ -2,6 +2,7 @@
 
 ## Active
 
+- [ ] Refine `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md` with higher-layer cycle guidance.
 - [ ] Prepare a forward-test prompt for a docs-only target.
 - [ ] Prepare a forward-test prompt for an implementation-ready DCS-3 node.
 
@@ -9,7 +10,7 @@
 
 - [ ] Add 7 to 10 puzzles only if more starter content is still useful after playtesting.
 - [ ] Run a narrow playtest-polish pass if specific friction is reported.
-- [ ] Consider DCS-5 visual mapping only after the skill draft is stable.
+- [ ] Consider a manual diagnostics-copy button only if DCS-7 playtest evidence needs export.
 
 ## Done
 
@@ -20,3 +21,5 @@
 - [x] Adapt neutral project-pack core docs into `docs/core`.
 - [x] Draft `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md`.
 - [x] Validate the skill with `quick_validate.py`.
+- [x] Enter DCS-5/6/7 as a small project-local gameplay cycle.
+- [x] Verify the DCS-5/6/7 gameplay slice in browser.

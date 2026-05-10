@@ -24,6 +24,9 @@ The operation stays bounded to a hand-authored starter puzzle pack, draggable no
 | `puzzles.js` | Six hand-authored starter puzzles with start and known solution coordinates. |
 | `app.js` | Canvas rendering, pointer dragging, crossing detection, reset, solved state, next-puzzle flow, and test hooks. |
 | `progress.md` | Continuation notes, tool setup findings, and next-agent TODOs. |
+| `docs/dcs/5-visual/VISUAL_INTELLIGENCE_PASS_001.md` | Records the visual crossing-marker and Crossing Map layer. |
+| `docs/dcs/6-agents/HELPER_ROLES_PASS_001.md` | Records the deterministic Observer, Nudger, and Verifier helper roles. |
+| `docs/dcs/7-living-system/CYCLE_LOG_PASS_001.md` | Records the session-local cycle log and attempt diagnostics. |
 
 ## Runtime Map
 
@@ -42,6 +45,9 @@ flowchart TD
     J --> K[Enable Next when another puzzle exists]
     K --> L[Load next hand-authored puzzle]
     M[Reset button] --> C
+    F --> N[Crossing markers and Crossing Map]
+    F --> O[Observer and Nudger helper text]
+    E --> P[Cycle Log records drag result]
 ```
 
 ## Crossing Detector Contract
@@ -80,6 +86,11 @@ flowchart TD
 | `node C:\Users\natha\.codex\skills\develop-web-game\scripts\web_game_playwright_client.js --url http://127.0.0.1:8765/index.html --actions-json ... --screenshot-dir .\test-artifacts\starter-pack-initial` | Passed after the starter-pack completion and captured the six-puzzle initial state. |
 | Custom six-puzzle Playwright drag/evaluate script | Passed: all 6 puzzles start tangled, every known solution reaches 0 crossings by dragging, reset restores each puzzle, Next is blocked before solve, Next advances only after solve, final Done remains disabled and does not advance, shared-endpoint skip still returns 0, no browser console errors. |
 | Mobile viewport Playwright screenshot at 390x760 after starter-pack completion | Passed: no console errors, status text and controls fit, canvas remains visible. Captured `test-artifacts/starter-pack-mobile.png`. |
+| `node --check app.js` after DCS-5/6/7 changes | Passed. |
+| `node C:\Users\natha\.codex\skills\develop-web-game\scripts\web_game_playwright_client.js --url http://127.0.0.1:8765/index.html --actions-json ... --screenshot-dir .\test-artifacts\dcs-5-6-7-initial-v2` | Passed and captured the initial DCS-5/6/7 board state. Visual inspection confirmed the crossing marker is visible. |
+| Custom DCS-5/6/7 Playwright verification | Passed: initial crossings 3, crossing details length 3, helper role text present, cycle-log load entry present, known-solution drags solve to 0 crossings, Next unlocks after solve, reset restores 3 crossings, shared-endpoint skip remains 0, solved log appears once, and no browser console errors. Captured `test-artifacts/dcs-5-6-7-verify-v2/full-initial.png` and `full-solved.png`. |
+| Mobile viewport Playwright screenshot at 390x760 after DCS-5/6/7 cycle | Passed: no console errors, no horizontal overflow, canvas and insight panel visible. Captured `test-artifacts/dcs-5-6-7-mobile.png`. |
+| Custom all-six-puzzle verification after DCS-5/6/7 cycle | Passed: every puzzle starts tangled, every known solution reaches 0 crossings, reset restores each puzzle, crossing details match start crossings, and shared-endpoint skip remains 0. |
 
 ## Workflow Weak Points After This Run
 
@@ -91,4 +102,4 @@ flowchart TD
 
 ## DCS-3 Gate
 
-DCS-3 is complete for the first playable loop and the lower v1 starter-puzzle target. The next bounded project pass should be a DCS-4 reflection focused on turning the DCS workflow into a skill, or a narrow playtest-polish pass if the player reports specific friction.
+DCS-3 remains complete for the first playable loop and starter-puzzle target. The DCS-5/6/7 cycle added a bounded insight layer without changing puzzle data. The next bounded project pass should refine the `dcs-recursive-forge` skill with higher-layer cycle guidance, or run a narrow playtest-polish pass if the player reports specific friction.

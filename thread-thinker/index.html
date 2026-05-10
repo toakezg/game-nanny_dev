@@ -23,7 +23,30 @@
         </div>
       </section>
 
-      <canvas id="gameCanvas" width="900" height="620" aria-label="Thread Thinker puzzle board"></canvas>
+      <section class="play-area" aria-label="Puzzle board and live insight">
+        <canvas id="gameCanvas" width="900" height="620" aria-label="Thread Thinker puzzle board"></canvas>
+
+        <aside class="insight-panel" aria-label="Live puzzle insight">
+          <section>
+            <h2>Crossing Map</h2>
+            <p id="crossingMapText">No crossing data yet.</p>
+          </section>
+
+          <section>
+            <h2>Helpers</h2>
+            <ul class="helper-list">
+              <li><strong>Observer</strong><span id="observerText">Watching the thread web.</span></li>
+              <li><strong>Nudger</strong><span id="nudgerText">Looking for a useful node to move.</span></li>
+              <li><strong>Verifier</strong><span id="verifierText">Checking the solve gate.</span></li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Cycle Log</h2>
+            <ol id="cycleLog" class="cycle-log"></ol>
+          </section>
+        </aside>
+      </section>
     </main>
 
     <script src="puzzles.js"></script>
