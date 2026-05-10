@@ -22,6 +22,8 @@ This continued DCS-3 environment verification pass re-read the DCS packet and so
 
 The follow-up DCS-3 graph-semantics audit confirmed that reciprocal edge records in `data/network.yaml` collapse under `nx.Graph()` and overwrite earlier weights, so they are redundant at runtime even if they remain meaningful as authored source data.
 
+This repeated DCS-3 audit re-ran the same check in the repaired `.venv` and confirmed the same 2 reciprocal pairs, 19 YAML edge records, 17 runtime edges, and overwrite behavior on the later reciprocal record.
+
 No DCS-5 visual diagnostic, DCS-6 role/agent layer, or DCS-7 living-system automation has been entered.
 
 ## Files Created
@@ -76,6 +78,7 @@ No DCS-5 visual diagnostic, DCS-6 role/agent layer, or DCS-7 living-system autom
 | Graph semantics observation | YAML has 19 edge records; `nx.Graph()` produces 17 graph edges because reciprocal edge records collapse in the undirected graph model. |
 | Continued environment verification | Reused the repaired `.venv`, confirmed Python 3.14.4 and `networkx 3.6.1`, and rechecked `NexusGraph.to_nx` without writing visuals. |
 | Graph-semantics audit | Confirmed 2 reciprocal pairs, 19 YAML edges collapsing to 17 runtime edges, and overwrite behavior on the later reciprocal record. |
+| Graph-semantics audit rerun | Repeated the check with the same `.venv` and got the same 2 reciprocal pairs, 19-to-17 collapse, and `0.1` overwrite result. |
 
 ## Layer Status
 
@@ -494,6 +497,64 @@ Results:
 - Reciprocal pair count was `2`: `('juxta', 'wow')` and `('nexusflow', 'wow')`.
 - `nx.Graph()` collapsed 19 YAML edge records to 17 runtime edges.
 - The later reciprocal record overwrote the earlier edge weight, so both mirrored edges resolved to runtime weight `0.1`.
+
+## DCS-3 Graph Semantics Audit Cycle 005
+
+Files touched:
+
+- `docs/dcs/3-operations/GRAPH_SEMANTICS_AUDIT.md`
+- `docs/dcs/4-reflection/DCS_STABLE_STRUCTURE_REVIEW_001.md`
+- `docs/dcs/DCS_HANDOFF_PACKET.md`
+
+Commands run:
+
+```powershell
+@'
+import yaml
+from pathlib import Path
+from collections import defaultdict
+import networkx as nx
+
+p = Path('data/network.yaml')
+data = yaml.safe_load(p.read_text(encoding='utf-8'))
+nodes = {n['id'] for n in data.get('nodes', [])}
+edges = data.get('edges', [])
+missing = sorted({endpoint for e in edges for endpoint in (e.get('source'), e.get('target')) if endpoint not in nodes})
+print('nodes', len(nodes))
+print('edges', len(edges))
+print('missing_edge_nodes', missing)
+
+by_pair = defaultdict(list)
+for idx, e in enumerate(edges):
+    a = e.get('source')
+    b = e.get('target')
+    key = tuple(sorted((a, b)))
+    by_pair[key].append((idx, a, b, float(e.get('weight', 1.0))))
+
+reciprocals = [(key, items) for key, items in sorted(by_pair.items()) if len(items) > 1]
+print('reciprocal_pair_count', len(reciprocals))
+for key, items in reciprocals:
+    print('pair', key, 'records', items)
+
+G = nx.Graph()
+for n in data.get('nodes', []):
+    G.add_node(n['id'], **n)
+for e in edges:
+    G.add_edge(e['source'], e['target'], weight=float(e.get('weight', 1.0)))
+print('nx_nodes', G.number_of_nodes())
+print('nx_edges', G.number_of_edges())
+for key, items in reciprocals:
+    u, v = key
+    print('graph_edge', key, 'weight', G[u][v]['weight'])
+'@ | .venv\Scripts\python.exe -
+```
+
+Results:
+
+- YAML endpoint verification returned `nodes 9`, `edges 19`, and `missing_edge_nodes []`.
+- Reciprocal pair count remained `2`.
+- `nx.Graph()` still collapsed 19 YAML edge records to 17 runtime edges.
+- Both mirrored edge pairs still resolved to runtime weight `0.1` on the graph edge.
 
 ## Best Next Prompt
 

@@ -78,6 +78,8 @@ Interpretation:
 - The current code does not preserve those records separately.
 - The data is therefore redundant in runtime terms, but still semantically loaded enough that blind cleanup would be risky without deciding whether the model should stay undirected or become directional.
 
+The latest rerun confirmed the same result with no source changes. The repeated check matters because it shows the overwrite behavior is stable, not a one-off artifact.
+
 ## Layer Formation Logic
 
 ```mermaid
@@ -118,3 +120,5 @@ The next safe move is not DCS-5/6/7 implementation. It is either:
 - a bounded DCS-3 cleanup that normalizes reciprocal YAML records, if the source of truth should stay undirected, or
 - a bounded DCS-3 model change that preserves edge direction or multiedge semantics, if the mirrored records are meant to stay distinct, or
 - a DCS-4 skill/workflow tightening pass that encodes this stable-structure pattern into the local DCS skill.
+
+The repeat audit does not add new semantic evidence. It only strengthens confidence that the current lossiness is real and reproducible.
