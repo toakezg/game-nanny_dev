@@ -125,6 +125,8 @@ That workflow note keeps the stable parts separate from one-off decisions:
 
 The short prompt in that note is the preferred paste-ready form for future maintenance passes when the evidence has not changed.
 
+The sequencing block in that note is also useful because it turns the workflow into a fixed entry path: re-read, frame the goal, run the smallest pass, verify, update, and stop.
+
 ## Next Gate
 
 The next safe move is not DCS-5/6/7 implementation. It is either:

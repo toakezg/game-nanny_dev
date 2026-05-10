@@ -27,6 +27,19 @@ Purpose: turn the verified environment and graph-semantics checks into a reusabl
 4. Recompute reciprocal edge pairs and note the `nx.Graph()` collapse count.
 5. Verify the collapse result is unchanged unless the source data or graph model changed.
 
+## Sequencing
+
+Use this order when applying the workflow:
+
+1. Re-read the relevant DCS inputs and any skill or workflow note that governs the pass.
+2. State the goal as a bounded question or refinement target.
+3. Run only the smallest pass that can answer that question.
+4. Verify the result with the narrowest useful check set.
+5. Update the DCS note(s) and handoff packet only after verification.
+6. Stop with the next bounded prompt or handoff-ready entry point.
+
+This sequencing is the solid entry point for an agent or repeated maintenance run because it separates context, intent, execution, verification, and update into a fixed order.
+
 ## What Stays One-Off
 
 - The original `art` and `tarot` endpoint repair stays as a resolved data-integrity event.
