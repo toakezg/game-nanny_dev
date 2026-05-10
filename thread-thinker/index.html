@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thread Thinker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Puzzle status">
+        <div>
+          <h1>Thread Thinker</h1>
+          <p id="statusText">Untangle the thoughts until no crossings remain.</p>
+        </div>
+        <div class="controls">
+          <div class="counter" aria-live="polite">
+            <span>Crossings</span>
+            <strong id="crossingCount">0</strong>
+          </div>
+          <button id="resetButton" type="button">Reset</button>
+          <button id="nextButton" type="button" disabled>Next</button>
+        </div>
+      </section>
+
+      <canvas id="gameCanvas" width="900" height="620" aria-label="Thread Thinker puzzle board"></canvas>
+    </main>
+
+    <script src="puzzles.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+{"coordinate_system":"canvas pixels, origin top-left, x right, y down","puzzle_id":"first-tangle","crossings":3,"solved":false,"selected_node":null,"nodes":[{"id":"A","x":180,"y":170},{"id":"B","x":710,"y":430},{"id":"C","x":700,"y":170},{"id":"D","x":190,"y":430},{"id":"E","x":450,"y":300}],"edges":["A-B","B-C","C-D","D-A","A-E","B-E","C-E","D-E"]}

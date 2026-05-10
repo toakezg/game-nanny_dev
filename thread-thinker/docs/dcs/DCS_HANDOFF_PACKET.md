@@ -9,8 +9,8 @@
 - Workflow: `F:\toakezg\workflows\dcs-recursive-forge-workflow.md`
 - Source project: `F:\projects\game-nanny`
 - Selected target: Thread Thinker prototype
-- Layers run: DCS-0, DCS-1, selected DCS-2, DCS-4
-- Layers intentionally skipped: DCS-3, DCS-5, DCS-6, DCS-7
+- Layers run: DCS-0, DCS-1, selected DCS-2, DCS-3 playable loop operations, DCS-4
+- Layers intentionally skipped: DCS-5, DCS-6, DCS-7
 
 ## Source Evidence
 
@@ -27,8 +27,14 @@
 - `docs/dcs/0-seed/THREAD_THINKER_SEED.md`
 - `docs/dcs/1-core/THREAD_THINKER_CORE.md`
 - `docs/dcs/2-expansion/PLAYABLE_LOOP_NODE.md`
+- `docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md`
 - `docs/dcs/4-reflection/DCS_REFLECTION_AND_WORKFLOW_REVIEW.md`
 - `docs/dcs/DCS_HANDOFF_PACKET.md`
+- `index.html`
+- `styles.css`
+- `puzzles.js`
+- `app.js`
+- `progress.md`
 
 ## Coordinate Map
 
@@ -48,7 +54,7 @@
 | DCS-0 Seed | Run | Target identity and primitives are stable. |
 | DCS-1 Core | Run | `SPEC.md` and `HANDOFF.md` provide enough canonical scope. |
 | DCS-2 Expansion | Run for playable loop only | The core loop is the only node that should be expanded before implementation. |
-| DCS-3 Operations | Ready but skipped | The prompt limited this run to DCS-0, DCS-1, selected DCS-2, and DCS-4. |
+| DCS-3 Operations | Run for playable loop only | The prototype now has one hand-authored puzzle, drag interaction, live crossing detection, reset, solved feedback, and verification evidence. |
 | DCS-4 Reflection | Run | The run needed workflow weak-point analysis and skill-conversion notes. |
 | DCS-5 Visual | Skipped | Mermaid maps were included, but no separate visual intelligence pass is needed yet. |
 | DCS-6 Agents | Skipped | The project is too small for multi-agent ownership. |
@@ -62,11 +68,11 @@ flowchart TD
     B --> C[DCS-0 Seed]
     C --> D[DCS-1 Core]
     D --> E[DCS-2 Playable Loop Node]
-    E --> F{Prompt allows DCS-3?}
-    F -- No --> G[DCS-4 Reflection]
-    F -- Yes --> H[Scaffold web prototype]
-    G --> I[Handoff packet]
-    I --> J[Next prompt: DCS-3 build pass]
+    E --> F[DCS-3 Playable Loop Operations]
+    F --> G[Static HTML/CSS/JS prototype]
+    G --> H[Playwright and geometry verification]
+    H --> I[Updated handoff packet]
+    I --> J[Next prompt: add 3 to 5 puzzles]
 ```
 
 ## Verified Output
@@ -74,11 +80,27 @@ flowchart TD
 - The chosen target matches the existing handoff and spec.
 - The created DCS docs stay inside the `thread-thinker` prototype folder.
 - The packet avoids adjacent `game-nanny` idea lanes except as selection evidence.
-- DCS-3 was marked ready but not run, matching the user's layer limit.
-- The workflow review identifies improvements needed before converting the workflow into a skill.
+- DCS-3 was run only for the playable loop.
+- `index.html` served locally with HTTP 200 at `http://127.0.0.1:8765/index.html`.
+- The project-local `.venv\Scripts\python.exe` was checked first but failed because it points at a missing Python path; system `python` 3.14.4 was used for the static server.
+- The Playwright client ran after installing its missing external test dependency and captured initial state with 3 crossings.
+- A custom Playwright verification dragged the puzzle to its known solution and confirmed 0 crossings, solved state true, reset back to 3 crossings, shared-endpoint skip behavior, crossing/non-crossing cases, and no browser console errors.
+- The workflow review now has live DCS-3 evidence for future skill conversion.
+
+## DCS-3 Operation Summary
+
+The implemented prototype uses a single canvas and hand-authored puzzle data. `puzzles.js` keeps node starts and known solution coordinates editable by hand. `app.js` exposes `window.render_game_to_text`, `window.advanceTime`, and `window.ThreadThinker` helpers so browser tests can inspect state, verify geometry, move nodes, and reset the puzzle.
+
+Current starter puzzle:
+
+- Puzzle id: `first-tangle`
+- Nodes: A, B, C, D, E
+- Edges: A-B, B-C, C-D, D-A, A-E, B-E, C-E, D-E
+- Start state: 3 crossings
+- Known solved state: 0 crossings
 
 ## Best Next Prompt
 
 ```text
-Continue the DCS Recursive Forge Workflow for F:\projects\game-nanny\thread-thinker. Re-read docs/dcs/DCS_HANDOFF_PACKET.md, SPEC.md, HANDOFF.md, and docs/dcs/2-expansion/PLAYABLE_LOOP_NODE.md. Run only DCS-3 Operations for the playable loop: scaffold the smallest plain HTML/CSS/JS prototype with index.html, styles.css, app.js, and puzzles.js; implement one hand-authored puzzle, node dragging, live crossing detection, crossing counter, reset, and solved state. Verify that the puzzle can reach zero crossings and update the DCS handoff packet with exact files created, test notes, and the next bounded prompt.
+Continue the DCS Recursive Forge Workflow for F:\projects\game-nanny\thread-thinker. Re-read docs/dcs/DCS_HANDOFF_PACKET.md, docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md, SPEC.md, HANDOFF.md, index.html, app.js, and puzzles.js. Run a bounded DCS-3 content-extension pass only: add 3 to 5 hand-authored puzzles plus a simple next-puzzle flow, keeping the same plain HTML/CSS/JS structure. Do not add procedural generation, an editor, scoring, timers, save systems, story, DCS-5 visuals, DCS-6 agents, or DCS-7 automation. Verify each puzzle has a reachable zero-crossing solution, reset works per puzzle, next-puzzle flow advances only after solve, and crossing detection still skips shared endpoints. Update docs/dcs/DCS_HANDOFF_PACKET.md and docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md with exact files changed, commands run, test results, and the next bounded prompt.
 ```
