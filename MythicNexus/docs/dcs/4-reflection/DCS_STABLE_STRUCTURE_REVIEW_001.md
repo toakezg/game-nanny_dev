@@ -125,7 +125,9 @@ That workflow note keeps the stable parts separate from one-off decisions:
 
 The short prompt in that note is the preferred paste-ready form for future maintenance passes when the evidence has not changed.
 
-The sequencing block in that note is also useful because it turns the workflow into a fixed entry path: re-read, frame the goal, run the smallest pass, verify, update, and stop.
+The sequencing block in that note is also useful because it turns the workflow into a stage-aware entry path: identify where the work is at, then choose the matching sequence instead of forcing one fixed order for every pass.
+
+The workflow note also needs to stay tied to the shared workflows home at `F:\toakezg\workflows` when memory is skipped, so the universal DCS workflow can grow in one place instead of fragmenting across project folders.
 
 ## Next Gate
 

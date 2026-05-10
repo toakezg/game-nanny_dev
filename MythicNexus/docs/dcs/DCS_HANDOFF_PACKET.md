@@ -83,7 +83,8 @@ No DCS-5 visual diagnostic, DCS-6 role/agent layer, or DCS-7 living-system autom
 | Graph-semantics audit rerun | Repeated the check with the same `.venv` and got the same 2 reciprocal pairs, 19-to-17 collapse, and `0.1` overwrite result. |
 | Workflow growth | Captured the repeated-check loop in `docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md` as a reusable maintenance template. |
 | Prompt ready | Added a short paste-ready prompt form to the workflow note for repeated maintenance runs. |
-| Sequencing | Added an explicit re-read -> goal -> run -> verify -> update -> stop order as a solid entry point. |
+| Sequencing | Added stage-aware sequences so the workflow can branch by where the work is at instead of forcing one fixed path. |
+| Universal workflow | The project note now feeds the shared DCS workflow home at `F:\toakezg\workflows` so improvements do not stay trapped inside one project directory. |
 
 ## Layer Status
 
@@ -589,7 +590,8 @@ Results:
 - The repeated-check loop is now captured in `docs/dcs/4-reflection/REPEATED_CHECK_WORKFLOW.md`.
 - The stable pieces are separated from one-off repairs and the current reciprocal-edge decision.
 - The workflow note now includes a short prompt form that is ready to paste for future maintenance passes.
-- The workflow note now also includes a sequencing block that makes the entry path explicit for repeated runs or agent handoff.
+- The workflow note now also includes stage-aware sequencing so repeated runs or agent handoff can choose the right path for where the work is at.
+- The workflow note now also points toward the shared workflows home at `F:\toakezg\workflows` when memory is skipped, so the reusable DCS workflow can grow centrally.
 - No DCS-3 audit rerun was needed because this pass was about workflow growth, not new graph evidence.
 
 ## Best Next Prompt
