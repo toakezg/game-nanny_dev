@@ -1,0 +1,11 @@
+.obsidian/
+
+# Python/local tooling
+.venv/
+.tmp/
+.pip-cache/
+__pycache__/
+*.pyc
+
+# Generated browser/test screenshots
+thread-thinker/test-artifacts/stability-toggle/
