@@ -135,6 +135,7 @@ flowchart TD
 - `docs/dcs/4-reflection/DCS_SKILL_FORWARD_TEST_001.md` records four skill tightening points: optional higher-layer output folders, clearer DCS-6 label, named higher-layer verification mode, and explicit handoff/progress updates after higher-layer cycles.
 - Skill validation command `python C:\Users\natha\.codex\skills\.system\skill-creator\scripts\quick_validate.py C:\Users\natha\.codex\skills\dcs-recursive-forge` returned `Skill is valid!` during the forward test.
 - Runtime no-change checks passed: `git diff -- thread-thinker/app.js thread-thinker/styles.css thread-thinker/index.html thread-thinker/puzzles.js` and `git status --short -- thread-thinker/app.js thread-thinker/styles.css thread-thinker/index.html thread-thinker/puzzles.js` returned no output.
+- Skill-text tightening pass updated `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md` only: optional higher-layer output folders, DCS-6 local-role wording, named higher-layer gameplay-cycle verification mode, and explicit handoff/progress requirements after higher-layer cycles.
 
 ## DCS-3 Operation Summary
 
@@ -154,5 +155,5 @@ Current puzzle set:
 ## Best Next Prompt
 
 ```text
-Continue Thread Thinker inside F:\projects\game-nanny\thread-thinker. Re-read C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md, docs/dcs/4-reflection/DCS_SKILL_FORWARD_TEST_001.md, docs/dcs/DCS_HANDOFF_PACKET.md, and progress.md. Run a bounded skill-text tightening pass only. Do not change Thread Thinker runtime code. Update the local dcs-recursive-forge skill to: include optional 5-visual/6-agents/7-living-system output folders when higher layers are explicitly opened; qualify DCS-6 as deterministic local roles before multi-agent orchestration; add a named higher-layer gameplay-cycle verification mode; and require handoff/progress updates after higher-layer cycles. Run the skill validation script, update the handoff packet and progress.md with exact results, and stop.
+Forward-test the tightened local `dcs-recursive-forge` skill on a small docs-only target outside Thread Thinker. Pick one real project or folder with existing notes but no current DCS packet, inspect source files first, write only under that target's `docs/dcs`, and run only DCS-0 seed, DCS-1 core, selected DCS-2 expansion, and DCS-4 reflection. Do not enter DCS-3 operations, DCS-5 visuals, DCS-6 local roles/agents, or DCS-7 living-system automation. Verify every output against source evidence, validate that the skill instructions were sufficient, update/create a DCS handoff packet, record skill weak points, and stop with the next bounded prompt.
 ```
