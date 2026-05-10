@@ -2,7 +2,6 @@
 
 ## Active
 
-- [ ] Refine `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md` with higher-layer cycle guidance.
 - [ ] Prepare a forward-test prompt for a docs-only target.
 - [ ] Prepare a forward-test prompt for an implementation-ready DCS-3 node.
 
@@ -23,3 +22,5 @@
 - [x] Validate the skill with `quick_validate.py`.
 - [x] Enter DCS-5/6/7 as a small project-local gameplay cycle.
 - [x] Verify the DCS-5/6/7 gameplay slice in browser.
+- [x] Refine `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md` with higher-layer cycle guidance.
+- [x] Add Mermaid stability maps to relevant DCS/core docs.

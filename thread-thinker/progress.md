@@ -78,3 +78,18 @@ Original prompt: Continue the DCS Recursive Forge Workflow using F:\toakezg\work
 - Ran a custom Playwright verification and inspected `test-artifacts/dcs-5-6-7-verify-v2/full-initial.png` and `full-solved.png`; result: initial crossings 3, crossing details length 3, helper text present, cycle log load entry present, known-solution drags solve to 0 crossings, Next unlocks, reset restores 3 crossings, shared endpoint skip returns 0, only one solved log entry, and no browser console errors.
 - Ran mobile viewport verification at 390x760 and inspected `test-artifacts/dcs-5-6-7-mobile.png`; result: no console errors, no horizontal overflow, canvas and insight panel visible.
 - Ran all-six-puzzle verification; result: every puzzle starts tangled, every known solution reaches 0 crossings, reset restores each puzzle, crossing details match start crossings, and shared-endpoint skip remains 0.
+
+## 2026-05-10 Stability Review And Skill Refinement Pass
+
+- Re-read docs/core, DCS handoff, DCS-5/6/7 layer notes, SPEC.md, HANDOFF.md, `app.js`, `styles.css`, the local `dcs-recursive-forge` skill, and skill-creator guidance.
+- Identified stabilized zones: core loop, geometry contract, hand-authored puzzle data, DCS-5 visual diagnostics, DCS-6 helper roles, DCS-7 session loop, DCS docs routing, and the local skill draft.
+- Added `docs/dcs/4-reflection/DCS_STABILITY_REVIEW_001.md`.
+- Added Mermaid maps to the stability review, DCS-5/6/7 cycle review, DCS-5 visual note, DCS-6 helper note, DCS-7 living-system note, and `docs/core/THREAD_MAP.md`.
+- Added a Markers On/Off toggle for crossing diamond markers because the visual diagnostic can overlap dense crossings.
+- Updated `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md` with higher-layer cycle guidance: explicit user approval, touch-back to DCS-1/2/3, DCS-5 as diagnostics, DCS-6 as deterministic local roles before agents, and DCS-7 as in-memory loops before persistence.
+- Ran `python C:\Users\natha\.codex\skills\.system\skill-creator\scripts\quick_validate.py C:\Users\natha\.codex\skills\dcs-recursive-forge`; result: `Skill is valid!`.
+- Ran `node --check app.js`; result: passed.
+- Confirmed `http://127.0.0.1:8765/index.html` returns HTTP 200.
+- Ran marker-toggle Playwright verification; result: markers start visible, toggle off, toggle on again, crossing data remains unchanged, first puzzle solution reaches 0 crossings, shared-endpoint skip remains 0, and no browser console errors. Screenshots captured under `test-artifacts/stability-toggle/`.
+- Ran mobile marker-toggle verification at 390x760; result: no horizontal overflow, toggle visible, crossings still 3.
+- Ran all-six-puzzle verification after the toggle change; result: every puzzle starts tangled, every known solution reaches 0 crossings, reset restores each puzzle, marker visibility is represented in state, and shared-endpoint skip remains 0.

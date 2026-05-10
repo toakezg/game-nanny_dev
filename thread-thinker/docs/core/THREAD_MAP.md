@@ -17,3 +17,19 @@ Use this file to route work before editing.
 - Playable prototype: six-puzzle starter pack is verified.
 - DCS workflow: first `dcs-recursive-forge` skill draft exists and needs higher-layer cycle refinement.
 - Core docs: initial `project-pack`-style coordination layer has been adapted.
+
+## Stable Routing Map
+
+```mermaid
+flowchart TD
+    A[New Thread] --> B[Read docs/core]
+    B --> C{Work type?}
+    C -- Gameplay --> D[Runtime files]
+    C -- DCS continuation --> E[docs/dcs]
+    C -- Skill refinement --> F[dcs-recursive-forge skill]
+    D --> G[Browser verification]
+    E --> H[DCS handoff update]
+    F --> I[Skill validation]
+    G --> H
+    I --> H
+```

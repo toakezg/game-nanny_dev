@@ -9,7 +9,7 @@ The goal for the next thread is not more ideation. The goal is to build a small,
 - `SPEC.md` exists and is the source of truth for v1 scope.
 - A plain HTML/CSS/JS playable prototype exists in `index.html`, `styles.css`, `app.js`, and `puzzles.js`.
 - The starter pack currently has six hand-authored puzzles.
-- The game has draggable nodes, visible edges, live crossing detection, reset, solved feedback, solve-gated next flow, final Done behavior, visual crossing markers, deterministic helper roles, and a session-local cycle log.
+- The game has draggable nodes, visible edges, live crossing detection, reset, solved feedback, solve-gated next flow, final Done behavior, toggleable visual crossing markers, deterministic helper roles, and a session-local cycle log.
 - `.venv/` exists but has previously pointed at a missing Python path on this machine. Use system `python` for the local static server if the project-local interpreter fails.
 - `.tmp/` and `.pip-cache/` are leftover bootstrap folders from venv setup. They are safe to ignore and already covered by `.gitignore`.
 

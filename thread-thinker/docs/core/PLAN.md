@@ -6,9 +6,9 @@ Keep Thread Thinker small, playable, and verifiable while using the DCS evidence
 
 ## Near-Term Path
 
-1. Verify the DCS-5/6/7 gameplay slice in browser.
-2. Refine the local `dcs-recursive-forge` skill with higher-layer cycle guidance.
-3. Forward-test the refined skill on a docs-only target and one implementation-ready node.
+1. Forward-test the refined local `dcs-recursive-forge` skill inside Thread Thinker with `--cycle 1`.
+2. Forward-test the refined skill on a docs-only target.
+3. Forward-test the refined skill on one implementation-ready node.
 4. Only return to gameplay if user playtesting identifies concrete friction.
 
 ## Watchpoints
@@ -22,4 +22,4 @@ Keep Thread Thinker small, playable, and verifiable while using the DCS evidence
 
 ## Forward Look
 
-If the higher-layer slice verifies, the next work is skill tightening. If playtesting finds friction, run a bounded gameplay-polish pass with browser verification.
+The higher-layer slice and skill refinement have verified. The next work is forward-testing the refined skill. If playtesting finds friction, run a bounded gameplay-polish pass with browser verification.

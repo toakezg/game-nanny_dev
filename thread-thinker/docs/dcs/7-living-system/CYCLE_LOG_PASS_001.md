@@ -23,6 +23,21 @@ It does not add persistence, accounts, save files, external automation, procedur
 - Reset logs a fresh current-puzzle state.
 - `render_game_to_text()` now exposes `drag_count`, `best_crossings`, helper text, and `cycle_log`.
 
+## Living Loop Map
+
+```mermaid
+flowchart TD
+    A[Load Puzzle] --> B[Initialize Cycle Log]
+    B --> C[Drag Node]
+    C --> D[Compare crossings before/after]
+    D --> E[Log move result]
+    E --> F{Crossings zero?}
+    F -- No --> C
+    F -- Yes --> G[Log solved once]
+    H[Reset] --> I[Reset drag count and log]
+    I --> C
+```
+
 ## Gate Review
 
 DCS-7 was safe only as session-local feedback. It remains too early for persistent automation because the prototype is still proving player-facing value.

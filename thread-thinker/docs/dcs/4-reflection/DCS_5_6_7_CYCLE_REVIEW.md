@@ -16,6 +16,35 @@ This review records the first Thread Thinker cycle that explicitly entered DCS-5
 | DCS-6 Agents | Implemented as deterministic helper roles: Observer, Nudger, Verifier. |
 | DCS-7 Living System | Implemented as an in-memory cycle log and attempt diagnostics. |
 
+## Stabilized Zone Map
+
+```mermaid
+flowchart TD
+    A[Core Loop: drag nodes] --> B[Crossing Truth: count line intersections]
+    B --> C[DCS-5: Crossing Map and markers]
+    B --> D[DCS-6: Observer/Nudger/Verifier]
+    A --> E[DCS-7: Cycle Log]
+    C --> F[Player sees conflict location]
+    D --> G[Player gets deterministic guidance]
+    E --> H[Player sees attempt history]
+    F --> I[Verified playable loop]
+    G --> I
+    H --> I
+```
+
+## Higher-Layer Gate Map
+
+```mermaid
+flowchart LR
+    A[User approval] --> B[Touch back to DCS-1/2/3]
+    B --> C{Layer form is small?}
+    C -- No --> X[Stop and narrow prompt]
+    C -- Yes --> D[DCS-5 as diagnostics]
+    D --> E[DCS-6 as deterministic roles]
+    E --> F[DCS-7 as in-memory loop]
+    F --> G[DCS-4 cycle review]
+```
+
 ## Source Evidence
 
 | Source | Evidence Used |
@@ -41,15 +70,17 @@ This review records the first Thread Thinker cycle that explicitly entered DCS-5
 - DCS-6 needs a safer first form: deterministic helper roles before multi-agent code ownership.
 - DCS-7 needs a safer first form: in-memory run loop before persistence or automation.
 - The skill should require a "touch back to DCS-1/2/3" note before entering 5/6/7.
+- The skill should explicitly say that UI toggles are valid DCS-5 stability tools when a diagnostic overlay risks visual clutter.
 
 ## Next Skill-Draft Edits To Consider
 
 - Add a higher-layer cycle mode section.
 - Add examples for DCS-5 as visual diagnostics, DCS-6 as deterministic local roles, and DCS-7 as in-memory feedback loops.
 - Add a hard rule that DCS-7 persistence requires explicit approval separate from DCS-7 observation or session-local behavior.
+- Add a DCS-5 guidance line: if a diagnostic overlay can obscure gameplay, add a toggle or keep it off by default.
 
 ## Next Bounded Prompt
 
 ```text
-Continue Thread Thinker inside F:\projects\game-nanny\thread-thinker. Re-read docs/core, docs/dcs/DCS_HANDOFF_PACKET.md, docs/dcs/4-reflection/DCS_5_6_7_CYCLE_REVIEW.md, docs/dcs/5-visual/VISUAL_INTELLIGENCE_PASS_001.md, docs/dcs/6-agents/HELPER_ROLES_PASS_001.md, docs/dcs/7-living-system/CYCLE_LOG_PASS_001.md, SPEC.md, HANDOFF.md, app.js, and styles.css. Run a bounded DCS-4 workflow refinement pass only. Do not change gameplay code unless verification reveals a bug. Update the local dcs-recursive-forge skill draft with higher-layer cycle guidance: explicit user approval, touch-back to DCS-1/2/3, DCS-5 as visual diagnostics, DCS-6 as deterministic local roles before agents, and DCS-7 as in-memory loops before persistence. Run the skill validation script and update the handoff packet with exact results.
+Forward-test the refined local `dcs-recursive-forge` skill inside F:\projects\game-nanny\thread-thinker with --cycle 1. Re-read docs/core, docs/dcs/DCS_HANDOFF_PACKET.md, docs/dcs/4-reflection/DCS_STABILITY_REVIEW_001.md, docs/dcs/4-reflection/DCS_5_6_7_CYCLE_REVIEW.md, app.js, styles.css, and C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md. Run a bounded DCS-4 review only: evaluate whether the higher-layer guidance in the skill matches the actual Thread Thinker cycle, list any mismatches, and propose one next bounded gameplay or workflow pass. Do not change runtime code unless verification reveals a bug. Validate the skill, update the handoff packet and progress.md with exact commands/results, and stop.
 ```

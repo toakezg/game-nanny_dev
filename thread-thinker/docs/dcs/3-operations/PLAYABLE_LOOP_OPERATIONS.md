@@ -24,7 +24,7 @@ The operation stays bounded to a hand-authored starter puzzle pack, draggable no
 | `puzzles.js` | Six hand-authored starter puzzles with start and known solution coordinates. |
 | `app.js` | Canvas rendering, pointer dragging, crossing detection, reset, solved state, next-puzzle flow, and test hooks. |
 | `progress.md` | Continuation notes, tool setup findings, and next-agent TODOs. |
-| `docs/dcs/5-visual/VISUAL_INTELLIGENCE_PASS_001.md` | Records the visual crossing-marker and Crossing Map layer. |
+| `docs/dcs/5-visual/VISUAL_INTELLIGENCE_PASS_001.md` | Records the toggleable visual crossing-marker and Crossing Map layer. |
 | `docs/dcs/6-agents/HELPER_ROLES_PASS_001.md` | Records the deterministic Observer, Nudger, and Verifier helper roles. |
 | `docs/dcs/7-living-system/CYCLE_LOG_PASS_001.md` | Records the session-local cycle log and attempt diagnostics. |
 
@@ -46,6 +46,7 @@ flowchart TD
     K --> L[Load next hand-authored puzzle]
     M[Reset button] --> C
     F --> N[Crossing markers and Crossing Map]
+    Q[Marker toggle] --> N
     F --> O[Observer and Nudger helper text]
     E --> P[Cycle Log records drag result]
 ```

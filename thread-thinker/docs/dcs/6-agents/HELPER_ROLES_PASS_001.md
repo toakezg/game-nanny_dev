@@ -21,6 +21,21 @@ This pass implements DCS-6 as deterministic in-game helper roles, not external a
 
 These helpers are derived from current board geometry. They do not call external services, write files, change puzzle data, or make moves for the player.
 
+## Helper Role Map
+
+```mermaid
+flowchart TD
+    A[Board Geometry] --> B[Crossing Count]
+    A --> C[Crossed Edge Counts]
+    C --> D[Node Crossing Counts]
+    B --> E[Observer]
+    D --> F[Nudger]
+    G[Solve Gate] --> H[Verifier]
+    E --> I[Helper Panel]
+    F --> I
+    H --> I
+```
+
 ## Gate Review
 
 DCS-6 was safe to enter only as a local helper-role layer. Full multi-agent development is still not ready because this project has only one runtime surface and no need for separate agent ownership.
