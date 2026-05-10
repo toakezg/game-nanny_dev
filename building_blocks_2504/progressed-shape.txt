@@ -1,0 +1,50 @@
+Natural shape progression is not perfectly objective, so this list follows a reasonable "comes from the previous idea" order.
+It leans on constructive growth: simple enclosed shapes first, then sided families, then derived variations, then 3D solids, then abstract paths, then organic/symbolic forms.
+
+1. Basic Closed 2D Forms
+1. Circle
+2. Triangle
+3. Square
+4. Rectangle
+5. Ellipse
+6. Semicircle
+
+2. Quadrilaterals And Polygon Families
+7. Rhombus
+8. Parallelogram
+9. Trapezoid
+10. Kite
+11. Pentagon
+12. Hexagon
+13. Heptagon
+14. Octagon
+15. Nonagon
+16. Decagon
+17. Dodecagon
+
+3. Derived Or Modified 2D Forms
+18. Crescent
+19. Annulus
+20. Star
+21. Cross
+22. Arrow
+23. Heart
+
+4. 3D Solids
+24. Sphere
+25. Cube
+26. Cylinder
+27. Cone
+28. Pyramid
+29. Prism
+30. Torus
+
+5. Abstract Curves And Motion Shapes
+31. Spiral
+32. Wave
+33. Helix
+
+6. Organic And Symbolic Forms
+34. Cloud
+35. Leaf
+36. Blob

@@ -1,0 +1,216 @@
+This file follows a strict rule:
+record a shape at the earliest circle-count stage where it clearly becomes available in the equal-circle lattice.
+
+That does not mean every tradition will use the exact same number.
+It means this note is using one consistent counting method all the way through.
+
+Strict Counting Rule
+
+1. Start with one circle.
+2. Add only equal-radius circles.
+3. Count every circle placed.
+4. Record a shape only when it can be clearly identified from the current lattice.
+5. Record it at its earliest reliable appearance.
+6. If a later stage makes the shape clearer, do not move its first appearance forward.
+7. Distinguish between:
+   circle pattern,
+   enclosed region,
+   polygon from centers,
+   polygon from intersections,
+   projection of a solid,
+   line network drawn after the circle stage exists.
+
+Counting Method Used Here
+
+1 circle
+One circle only.
+
+2 circles
+Add one equal circle centered on the first circle's boundary.
+
+3 circles
+Continue the same equal-step growth.
+
+4 circles
+Continue.
+
+5 circles
+Continue.
+
+6 circles
+Place six equal circles around the original center if counting only the outer ring,
+or think of this as the threshold just before the full 7-circle seed is complete.
+
+7 circles
+One center circle plus six surrounding circles.
+This is the full Seed Of Life stage in this note.
+
+From there, keep expanding by outer-ring growth in the same equal-radius manner.
+
+First-Appearance Progression
+
+1. Circle
+First appears at: 1 circle
+Type: base figure
+Why: the compass creates it directly.
+
+2. Vesica Piscis
+First appears at: 2 circles
+Type: enclosed overlap region
+Why: two equal circles create the first lens.
+
+3. Line Segment
+First appears at: 2 circles
+Type: center-to-center relation
+Why: once two centers exist, the first straight relation exists.
+
+4. Axis / Symmetry Line
+First appears at: 2 circles
+Type: structural relation
+Why: the two-circle arrangement immediately creates bilateral symmetry.
+
+5. Equilateral Triangle
+First appears at: 3 circles
+Type: polygon from centers
+Why: three equally spaced centers form the first regular polygon in the lattice.
+
+6. Triangular Enclosed Regions
+First appears at: 3 circles
+Type: enclosed region
+Why: circle overlaps begin producing stable triangular reads.
+
+7. Diamond / Rhombus Relation
+First appears at: 4 circles
+Type: relation from centers and crossings
+Why: the added circle density allows equal-edge four-point structures to be identified.
+
+8. Square Logic
+First appears at: 4 to 5 circles
+Type: derived structural relation
+Why: a perfect square is not the dominant native lattice figure,
+but square reading becomes available through selected points and axes.
+Strict note: this is weaker than triangle or hexagon and should be treated as derived, not primary.
+
+9. Pentagon Possibility
+First appears at: not primary in early lattice
+Type: derived possibility
+Why: pentagonal structure is not naturally dominant in the hexagonal circle lattice.
+Strict note: do not force it early.
+
+10. Hexagon
+First appears at: 7 circles
+Type: polygon from centers
+Why: the six outer centers around the central circle form the clearest native hexagon.
+
+11. Six-Rayed Star Relations
+First appears at: 7 circles
+Type: intersection / radial relation
+Why: the seed structure supports upright and inverted triangular symmetries.
+
+12. Seed Of Life
+First appears at: 7 circles
+Type: named circle pattern
+Why: one center plus six around it completes the standard seed arrangement.
+
+13. Expanded Hexagonal Lattice
+First appears at: 8 to 13 circles
+Type: circle pattern family
+Why: continued equal-circle growth extends the native geometry cleanly outward.
+
+14. Flower Of Life Read
+First appears at: about 13 to 19 circles
+Type: named circle pattern
+Why: this is where the pattern begins to be recognized as a fuller flower structure.
+Strict note: traditions differ on exactly where they begin calling it Flower Of Life.
+
+15. Multiple Hexagons
+First appears at: about 13 circles
+Type: polygon family from centers
+Why: larger center networks permit nested and adjacent hexagonal readings.
+
+16. Hexagram
+First appears at: about 13 circles
+Type: star polygon relation
+Why: the denser lattice makes overlapping equilateral triangle structures clearer.
+
+17. Cube Projection
+First appears at: about 13 to 19 circles
+Type: projected solid relation
+Why: once enough intersection points exist, a cube edge-map can be selected from the lattice.
+Strict note: this is a projection read, not a literal 3D cube appearing by itself.
+
+18. Tetrahedral / Star-Tetrahedral Relations
+First appears at: about 13 to 19 circles
+Type: projected solid relation
+Why: triangle-based solid projections become available from the same growing lattice.
+
+19. Rosette / Petal Families
+First appears at: about 13 to 19 circles
+Type: repeated overlap family
+Why: the expanding rings make petal clusters and floral symmetries explicit.
+
+20. Fruit Of Life
+First appears at: extracted from the larger flower, usually after a fuller flower stage exists
+Type: selected circle subset
+Why: this is not simply "the next added circle count."
+It is a chosen 13-circle arrangement taken from the larger field.
+
+21. Metatron's Cube
+First appears at: after Fruit Of Life is selected
+Type: line network drawn through circle centers
+Why: Metatron's Cube is a constructed overlay, not just the raw circle pattern.
+Strict note: count it after Fruit Of Life, not before.
+
+22. Platonic Solid Projections
+First appears at: after Metatron's Cube is drawn
+Type: projected solid family
+Why: tetrahedron, cube, octahedron, dodecahedron, and icosahedron are read from the network.
+
+23. Sphere Thinking
+First appears at: conceptually from 1 circle, but strongly after solid projection stages
+Type: dimensional interpretation
+Why: the movement from circle to sphere becomes more meaningful once the lattice is used as a 3D map.
+
+What This Strict Method Shows
+
+1. Triangle and hexagon are native early forms.
+2. Square and pentagon are weaker in the early equal-circle hexagonal lattice.
+3. Cube does not arrive as a primary flat shape.
+It arrives later as a projection read from a denser structure.
+4. Metatron's Cube comes after Fruit Of Life,
+because it is a line network drawn from chosen circle centers.
+5. The progression has two different kinds of steps:
+raw circle-growth steps,
+and interpretive extraction steps.
+
+Recommended Practical Rule For Your Own Builds
+
+When drawing by hand, track three counts separately:
+
+1. Circle Count
+How many equal circles have actually been drawn.
+
+2. Pattern Stage
+Examples: single circle, vesica, seed of life, flower of life, fruit of life.
+
+3. Shape Availability
+What can first be clearly read at that stage.
+
+This prevents losing count when a shape becomes visible more than once.
+
+Compact Version
+
+1 circle: circle
+2 circles: vesica, axis, line relation
+3 circles: equilateral triangle
+4 to 5 circles: rhombus and square-like derived relations
+7 circles: seed of life, hexagon, six-rayed symmetry
+13 to 19 circles: flower growth, hexagram, cube projection, star-tetrahedral relations
+after selected 13-circle subset: fruit of life
+after center-connection overlay: Metatron's Cube
+after overlay analysis: Platonic solid projections
+
+Open Caution
+This system is consistent, but not absolute.
+If your wooden book counts from a different starting convention,
+the numbers may shift while the construction logic still matches.

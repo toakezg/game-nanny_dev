@@ -1,0 +1,104 @@
+Quick shortlist summary from `game-ideas.txt`
+Purpose: pull out the most realistic prototype candidates first, with fast pros/cons and rough thought-ratings.
+
+Ranking bias:
+- clear core loop
+- low content burden
+- prototype speed
+- room to grow later
+- distinct feel / "has a pulse"
+
+Top 15 realistic prototype candidates
+
+1. pattern garden [line 75] - 9.2/10
+Pro: strong visual identity, tile/rule placement is very prototype-friendly, can start tiny.
+Con: needs tuning so it feels like a puzzle and not just decorative arranging.
+
+2. quiet circuit [line 76] - 9.1/10
+Pro: very clean loop, easy to communicate, circuit reconnect games are proven but this has a calmer tone.
+Con: can drift into generic pipe-connector territory if the "quiet logic" angle is not distinct.
+
+3. thread thinker [line 82] - 9.0/10
+Pro: untangling is instantly understandable, low asset cost, easy to scale complexity.
+Con: needs a twist or aesthetic hook to avoid feeling too familiar.
+
+4. memory museum [line 81] - 8.9/10
+Pro: subtle-change spotting is very achievable and the theme gives it personality.
+Con: content authoring load rises if every room needs bespoke changes.
+
+5. category drift [line 115] - 8.8/10
+Pro: feels very "you"; sorting by shifting rules is smart, expressive, and mechanically rich.
+Con: semantic/category logic can get fuzzy fast unless rules are framed clearly.
+
+6. domino repair [line 123] - 8.7/10
+Pro: order-of-operations puzzle is simple to build and naturally satisfying.
+Con: presentation matters, otherwise it can feel like abstract task sequencing.
+
+7. blind cartographer [line 122] - 8.6/10
+Pro: distinctive concept, strong tension, text/feedback loop is prototypeable without huge art needs.
+Con: UX risk is high; "blind but fair" is hard to get right.
+
+8. soft factory [line 119] - 8.5/10
+Pro: excellent bridge between puzzle and systems play, can start as one tiny lane and grow.
+Con: scope creep risk; factory games love expanding beyond the first prototype.
+
+9. thought shelves [line 124] - 8.5/10
+Pro: organizing ideas/images into a hidden pattern is low-tech and flexible.
+Con: without strong constraints it may feel vague rather than clever.
+
+10. set it [line 23] - 8.4/10
+Pro: dynamic semantic grouping is original enough and could become a signature mechanic.
+Con: much harder to author and validate than a normal puzzle unless the input sets are tightly curated.
+
+11. Tree line [line 51] - 8.3/10
+Pro: calm sorting/organization with ASMR vibe is very achievable and appealing.
+Con: concept is still more mood than mechanic; needs one sharp rule set.
+
+12. borrowed moves [line 89] - 8.3/10
+Pro: elegant rule, easy to teach, lots of puzzle depth from one constraint.
+Con: may need careful level design to avoid feeling too dry.
+
+13. tiny rituals [line 90] - 8.2/10
+Pro: very realistic as a container for multiple tiny experiments; great for finding what sticks.
+Con: less of a single game, more of a curated microgame format.
+
+14. echo maze [line 77] - 8.1/10
+Pro: strong puzzle premise, replay ghost/path systems are easy enough to prototype.
+Con: can become frustrating if past-self interaction is hard to parse.
+
+15. Mybox [line 42] - 8.0/10
+Pro: territory boxing on a grid is straightforward to build and naturally gamey.
+Con: power-ups, bombs, weapons, and multiplayer can bloat it quickly; prototype should stay minimal.
+
+6 candidates to set aside for tighter expansion
+
+- pattern garden [line 75]
+Reason: best mix of originality, vibe, and manageable scope.
+
+- category drift [line 115]
+Reason: closest to the recurring interests in sorting, meaning, and shifting interpretation.
+
+- quiet circuit [line 76]
+Reason: safest first build with a clean loop and room for style.
+
+- soft factory [line 119]
+Reason: strong upside if the prototype is kept deliberately small.
+
+- blind cartographer [line 122]
+Reason: one of the most distinct concepts in the whole file.
+
+- memory museum [line 81]
+Reason: accessible, atmospheric, and immediately understandable.
+
+Longer shots with big potential
+
+- mini-factory [line 32]
+- Yet: Global Catastrophe [line 37]
+- InEvent.com [line 58]
+- Inner House [line 53]
+- fuzzy logic pets [line 108]
+
+General note
+Across both halves of the idea file, a shared lane is emerging:
+organize / route / categorize / prepare / infer
+That may be more important than any single genre label.

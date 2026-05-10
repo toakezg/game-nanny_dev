@@ -1,0 +1,88 @@
+Six candidate expansions
+Purpose: tighten the most promising shortlist ideas into clearer mini concepts without overcommitting.
+
+1. pattern garden
+Core loop:
+Place rule-tiles into a small garden grid. Each tile affects nearby growth patterns, color spread, bloom timing, or shape rules. Reach a target arrangement or harmony condition.
+Player goal:
+Make the garden satisfy a hidden or stated pattern requirement using limited placements.
+Why it works:
+It combines logic with beauty. Even failure can still look interesting, which makes experimentation feel good.
+Prototype version:
+Start with a 5x5 grid, 3 tile types, and simple adjacency rules like grow / block / mirror.
+Scope risk:
+If the rules are too loose, it becomes decoration. If too strict, it becomes cold.
+
+2. category drift
+Core loop:
+Sort words, objects, or symbols into groups. After each round, the grouping logic shifts or reveals a second interpretation.
+Player goal:
+Maintain valid classifications while adapting to changing category meanings.
+Why it works:
+It hits the sorting / meaning / interpretation lane directly and feels mentally alive.
+Prototype version:
+Begin with small curated sets like fruit, tools, emotions, weather, movement, then introduce overlap and dual-membership.
+Scope risk:
+Needs very careful curation. Bad item sets will make the game feel arbitrary.
+
+3. quiet circuit
+Core loop:
+Reconnect a broken machine by rotating, placing, or routing pieces on a calm board with minimal noise and clear feedback.
+Player goal:
+Restore flow using the fewest moves, least noise, or within gentle constraints.
+Why it works:
+Simple to grasp, fast to prototype, and easy to theme well.
+Prototype version:
+One board, fixed start/end nodes, a handful of connectors, maybe one special tile like splitter or inverter.
+Scope risk:
+Without a distinctive twist, it can feel too close to existing connection puzzles.
+
+4. soft factory
+Core loop:
+Manage a tiny production line where each station is itself a micro-puzzle: sort, align, repair, route, inspect.
+Player goal:
+Keep a small system running smoothly and grow it one carefully controlled step at a time.
+Why it works:
+Lets multiple puzzle ideas live inside one larger game structure.
+Prototype version:
+Single lane only. Three stations. One resource in, one resource out. One microgame per station.
+Scope risk:
+Extremely easy to overscope. Needs discipline to stay "tiny factory" at first.
+
+5. blind cartographer
+Core loop:
+Explore unseen space through directional movement, text/audio cues, wall bumps, and sparse landmark hints. Build the map in your head or on an in-game sketch.
+Player goal:
+Reach targets, recover objects, or chart the room correctly without direct sight.
+Why it works:
+Very distinct feel, strong tension, and naturally immersive.
+Prototype version:
+Small grid dungeon, pure text feedback, one companion cue system, one goal item.
+Scope risk:
+The fairness layer matters a lot. If feedback is unclear, frustration wins fast.
+
+6. memory museum
+Core loop:
+Study a room briefly, then revisit it after subtle changes. Identify what shifted, disappeared, moved, or now feels wrong.
+Player goal:
+Spot enough meaningful changes to progress through the museum.
+Why it works:
+Easy to understand, atmospheric, and good for any age.
+Prototype version:
+Single room scene with 5-7 objects and 2-3 subtle changes each round.
+Scope risk:
+Can become repetitive if every challenge is just "spot the difference" without stronger framing.
+
+Fast recommendation if choosing only 3 to prototype-talk next
+
+- pattern garden
+- category drift
+- quiet circuit
+
+Why these 3:
+They cover three strong lanes:
+visual-rule puzzle
+semantic/sorting puzzle
+clean systems puzzle
+
+They are also different enough from each other that comparing them should reveal what style feels most natural to build.

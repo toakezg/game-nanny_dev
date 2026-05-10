@@ -1,0 +1,69 @@
+Different progression rules produce different shape orders.
+There is no single universal "correct" progression.
+The rule you choose determines what counts as a natural next step.
+
+1. Simplicity Rule
+Start with the visually simplest shapes and move toward more complex ones.
+Example direction: circle, triangle, square, rectangle, pentagon.
+
+2. Side-Count Rule
+Order shapes by number of sides or vertices.
+Example direction: triangle, quadrilaterals, pentagon, hexagon, heptagon.
+
+3. Constructive Rule
+Order shapes by what a ruler and compass can naturally build from previous steps.
+Example direction: circle, intersections, triangle, square, hexagon, pentagon.
+
+4. Symmetry Rule
+Move from highly symmetric forms to less symmetric or more specialized ones.
+Example direction: circle, square, equilateral triangle, hexagon, rectangle, trapezoid.
+
+5. Transformation Rule
+Each new shape comes from altering the previous one.
+Example direction: circle, ellipse, semicircle, crescent, annulus.
+
+6. Family Rule
+Group shapes by type, then progress within each family.
+Example direction: closed curves, quadrilaterals, polygons, stars, solids.
+
+7. Dimensional Rule
+Finish 2D foundations before moving into 3D analogues.
+Example direction: circle, polygon families, derived 2D forms, sphere, cylinder, cone.
+
+8. Learning Rule
+Order shapes by how humans usually recognize or learn them.
+Example direction: circle, square, triangle, rectangle, oval, star, heart.
+
+9. Euclidean Rule
+Keep only classical straightedge-and-compass constructions and relations.
+This is stricter than a general constructive rule.
+
+10. Approximation-Friendly Rule
+Allow traditional approximations when they feel naturally adjacent.
+This makes room for ovals, spiral approximations, and related derived forms.
+
+11. Visual Recognition Rule
+Order shapes by how quickly they read as distinct to the eye.
+This often pushes iconic forms like star or heart earlier than a pure geometric system would.
+
+12. Historical Rule
+Order shapes by how they tend to appear in classical geometry traditions or manuals.
+This often favors circle, triangle, square, hexagon, pentagon, star forms.
+
+13. Child-Learning Rule
+Order shapes by what a child tends to name and draw first.
+This is useful for teaching, but not ideal for geometric purity.
+
+14. Derivation Rule
+Only introduce a shape when it can be clearly described as coming from earlier ones.
+Example direction: circle, chord, triangle, hexagon, hexagram, rosette.
+
+15. Family-Taper Rule
+Stop climbing when new entries feel like minor variations rather than strongly new ideas.
+This is useful for deciding where a progression should end.
+
+Suggested Use
+If you want clean geometry, use Constructive Rule or Euclidean Rule.
+If you want an intuitive teaching order, use Learning Rule.
+If you want variety, use Family Rule plus Dimensional Rule.
+If you want a progression that feels alive and "naturally unfolding," use Derivation Rule plus Family-Taper Rule.

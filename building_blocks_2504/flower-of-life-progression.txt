@@ -1,0 +1,157 @@
+This note follows a different progression rule:
+shapes appear when a growing circle lattice makes them available.
+
+This is closer to a seed-of-life / flower-of-life construction progression than a general geometry progression.
+It is one of the clearest examples of a natural unfolding order because each step depends on the previous circle placements and intersections.
+
+Important note:
+there is not one single universally numbered official version.
+Different books and traditions count the steps differently.
+So the most reliable way to track it is by construction stage, not by claiming one absolute step number for all systems.
+
+Rule Name
+You can think of this rule as:
+
+1. Seed Of Life / Flower Of Life Progression
+2. Circle-Lattice Progression
+3. Intersection-Derived Progression
+
+Those names all point at roughly the same idea:
+grow the pattern by equal circles,
+then record what shapes become possible at each stage.
+
+Suggested Natural Progression
+
+1. Single Circle
+The beginning.
+In 3D thought this naturally suggests the sphere.
+
+2. Two Equal Circles
+New result: vesica piscis.
+This is the first meaningful enclosed intersection form.
+
+3. Three Circles
+New result: triangular relations become clear.
+You begin to get stable three-point structure.
+
+4. Four Circles
+New result: stronger axis and quadrant logic.
+Square thinking starts to become available through centers and crossings, even if the square is not the dominant visual yet.
+
+5. Five Circles
+New result: more internal symmetry relations and denser crossing structure.
+Derived polygons begin to read more clearly.
+
+6. Six Around One
+New result: Seed Of Life.
+This is a major threshold.
+At this stage you clearly get:
+- equilateral triangle
+- hexagon
+- six-point radial symmetry
+- star relations beginning to emerge
+
+7. Seven-Circle Total
+New result: the full seed with central balance established.
+This is often the stage people remember as the first really "complete" sacred-geometry pattern.
+
+8. Expanded Ring Growth
+New result: Flower Of Life direction begins.
+As more equal circles are added around the seed, the lattice starts allowing many more polygons and star relations.
+
+9. Hexagon From Centers
+One of the cleanest natural shapes in this system.
+Take the six outer centers around the central circle and connect them.
+
+10. Equilateral Triangles From Intersections
+The lattice naturally produces upright and inverted triangle relations.
+
+11. Cube In Projection
+Yes, this is plausibly what you remember.
+The cube does not appear as a literal 3D solid on the page, but as a 2D projection or edge-network derived from selected intersection points.
+It becomes available once the hexagonal intersection lattice is dense enough.
+
+12. Star Tetrahedron In Projection
+This is likely close to the "vehicle" idea you mentioned.
+In many spiritual or symbolic systems this is associated with the Merkaba.
+Geometrically, it is the interpenetration of two tetrahedra, usually shown in 2D through a star-like projection.
+
+13. Expanded Flower Structure
+More circles mean more available intersection sets.
+At this point multiple solids can be projected from the same underlying lattice.
+
+14. Fruit Of Life
+A common later stage formed by selecting 13 circles from the larger flower structure.
+This is the stage most directly associated with Metatron's Cube.
+
+15. Metatron's Cube
+Metatron's Cube is not just "another polygon."
+It is a connection network drawn through the centers of the fruit-of-life circles.
+This network contains the lines needed to identify the Platonic solids in projection.
+
+16. Platonic Solids From The Network
+From the Metatron's Cube framework, people commonly derive:
+- tetrahedron
+- cube
+- octahedron
+- dodecahedron
+- icosahedron
+
+17. Sphere Thinking
+A major conceptual jump happens here.
+The pattern stops being only flat geometry and starts being read as a map of volumetric possibility.
+This is where circle-to-sphere thinking becomes important.
+
+18. Polyhedral Families
+Once you are projecting solids from the network, there is no longer one single next shape.
+The progression branches into families of solids and projections.
+
+What Your Memory Most Likely Maps To
+
+1. Cube
+Very plausible from the flower-of-life intersection lattice.
+Usually seen as a projected cube or cube edge-map rather than a freestanding 3D object.
+
+2. Metatron's Cube
+Very likely the name you were reaching for.
+This is strongly associated with the 13-circle fruit-of-life arrangement and the Platonic solids.
+
+3. Merkaba / Star Tetrahedron
+This is likely the "vehicle" reference.
+In spiritual traditions, "Merkaba" is often linked with the star tetrahedron rather than Metatron's Cube itself.
+
+Useful Distinction
+
+1. Flower Of Life
+The circle lattice pattern.
+
+2. Fruit Of Life
+A selected 13-circle subset often used for the next construction step.
+
+3. Metatron's Cube
+The straight-line network drawn through those circle centers.
+
+4. Cube / Tetrahedron / Other Solids
+Forms that are read out of that network.
+
+Why This Feels More Natural
+This rule works well because each shape is not chosen arbitrarily.
+It appears only when the circle pattern has enough structure to support it.
+That gives you a stronger feeling of "this comes next because it now can."
+
+Where To Stop
+This progression stays clean up to:
+- seed of life
+- flower of life
+- fruit of life
+- Metatron's Cube
+- Platonic solids in projection
+
+After that, it becomes a branching geometry system rather than a single-file progression.
+
+Possible Next Notes
+
+1. A stricter counted progression by number of circles added
+2. A shape index of what first becomes available at each circle stage
+3. A visual lesson version with one page per stage
+4. A comparison file: Euclidean progression vs flower-of-life progression

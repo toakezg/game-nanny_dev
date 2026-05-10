@@ -1,0 +1,99 @@
+This version follows a stricter ruler-and-compass rule:
+only include forms that are classically constructible with straightedge and compass,
+and do not count approximations as their own steps.
+
+Because of that rule, the list ends sooner and stays cleaner.
+
+1. Circle
+Directly constructed with the compass.
+
+2. Line Segment
+Defined by choosing two points and joining them with the straightedge.
+
+3. Diameter
+The first strong line relation inside the circle.
+
+4. Perpendicular Bisector
+A core construction used to locate midpoints and symmetry axes.
+
+5. Equilateral Triangle
+Naturally formed by equal-radius circle intersections.
+
+6. Square
+Built from perpendiculars and equal side transfer.
+
+7. Rectangle
+A direct extension once right angles and parallel sides are available.
+
+8. Regular Hexagon
+Naturally obtained by stepping the compass radius around the circle.
+
+9. Regular Dodecagon
+Comes from bisecting the arc or angle structure of the hexagon.
+
+10. Regular Pentagon
+A classic constructible polygon and a major jump in complexity.
+
+11. Regular Decagon
+Closely tied to pentagon construction.
+
+12. Regular Octagon
+Naturally obtained from square logic and repeated bisection.
+
+13. Regular 16-gon
+Follows from bisecting octagon structure.
+
+14. Regular 24-gon
+Follows from bisecting dodecagon structure.
+
+15. Regular 15-gon
+A more advanced but still classical constructible polygon.
+
+16. Rhombus
+Natural equal-edge quadrilateral variation.
+
+17. Parallelogram
+Follows once parallel transfer and side control are available.
+
+18. Trapezoid
+A simpler quadrilateral family enabled by parallel-line logic.
+
+19. Kite
+Naturally produced by paired equal-length constructions and single-axis symmetry.
+
+20. Hexagram
+Comes from overlapping equilateral triangles.
+
+21. Pentagram
+Comes from the diagonal structure of the pentagon.
+
+22. Lens
+The enclosed overlap of intersecting circles.
+
+23. Crescent
+A derived enclosed form from offset circular intersections.
+
+24. Annulus
+Produced by concentric circles.
+
+25. Rosette
+A repeated-circle family built from equal compass steps around a center.
+
+26. Sphere
+The natural 3D conceptual analogue of the circle.
+
+27. Cylinder
+A 3D extension of the circle through depth.
+
+28. Cone
+A circle-based solid with a single apex.
+
+29. Prism
+A depth extension of constructible polygons.
+
+30. Pyramid
+A polygon base with a single apex.
+
+Stopping Point
+Under this strict rule, the list stops feeling like a single natural chain at about 25 to 30 entries.
+After that, the progression spreads into broad families rather than one obvious next shape.

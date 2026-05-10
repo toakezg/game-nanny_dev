@@ -1,0 +1,127 @@
+Ruler And Compass Progression
+Visual-style notes with short construction cues
+
+1. Circle
+How it appears: one center, one radius, one continuous boundary.
+Construction cue: place the compass point, swing a full turn.
+
+2. Vesica Piscis
+How it appears: two equal circles crossing to form a pointed lens.
+Construction cue: place the second center on the first circle.
+
+3. Line Segment
+How it appears: the first direct straight relation between chosen points.
+Construction cue: join two established points with the ruler.
+
+4. Diameter
+How it appears: a line through the center touching the circle on both sides.
+Construction cue: extend a center-crossing segment to the boundary.
+
+5. Perpendicular Bisector
+How it appears: a perfect splitting line through the middle of a segment.
+Construction cue: swing matching arcs from both endpoints.
+
+6. Equilateral Triangle
+How it appears: three equal sides, three equal angles.
+Construction cue: use two circle intersections and connect the three points.
+
+7. Square
+How it appears: equal sides held by right angles.
+Construction cue: build a perpendicular, transfer equal lengths, close the figure.
+
+8. Rectangle
+How it appears: square logic with stretched side lengths.
+Construction cue: preserve right angles, release the equal-side rule.
+
+9. Hexagon
+How it appears: the circle broken into six equal steps.
+Construction cue: walk the compass radius around the circumference.
+
+10. Dodecagon
+How it appears: a finer circular division with doubled side count.
+Construction cue: bisect the hexagon arcs or central angles.
+
+11. Pentagon
+How it appears: the first major leap beyond the easy stepping polygons.
+Construction cue: use a classical pentagon construction from circle relations.
+
+12. Decagon
+How it appears: a ten-step division tied closely to the pentagon.
+Construction cue: derive from pentagon spacing or angle structure.
+
+13. Octagon
+How it appears: square logic expanded by bisection.
+Construction cue: bisect the quarter-turn structure.
+
+14. 16-gon
+How it appears: another refinement of the octagon family.
+Construction cue: bisect again.
+
+15. 24-gon
+How it appears: a finer version of the dodecagon family.
+Construction cue: bisect again from the 12-part division.
+
+16. Rhombus
+How it appears: all sides equal, angles no longer forced to right angles.
+Construction cue: transfer equal lengths across a tilted frame.
+
+17. Parallelogram
+How it appears: opposite sides locked into parallel motion.
+Construction cue: construct one pair of parallels, then the second.
+
+18. Trapezoid
+How it appears: only one pair of sides stays parallel.
+Construction cue: keep one parallel relation and let the other sides vary.
+
+19. Kite
+How it appears: two matched side pairs meeting on a single symmetry axis.
+Construction cue: mirror equal lengths across one central line.
+
+20. Hexagram
+How it appears: a star born from two equilateral triangles.
+Construction cue: overlay one triangle with its inverted partner.
+
+21. Pentagram
+How it appears: the hidden star inside the pentagon.
+Construction cue: connect pentagon vertices by diagonals.
+
+22. Lens
+How it appears: the enclosed overlap of two circular worlds.
+Construction cue: read the overlap region itself as the shape.
+
+23. Crescent
+How it appears: a moon-like sliver cut from circle against circle.
+Construction cue: offset one circular boundary against another.
+
+24. Annulus
+How it appears: a ring between two concentric circles.
+Construction cue: draw a second circle with the same center.
+
+25. Rosette
+How it appears: repeated petal-like overlaps around a center.
+Construction cue: keep stepping equal circles around the original circle.
+
+26. Sphere
+How it appears: the circle imagined with depth.
+Construction cue: conceptual extension into 3D.
+
+27. Cylinder
+How it appears: a circle carried straight through space.
+Construction cue: extrude the circular boundary.
+
+28. Cone
+How it appears: a circle gathered to one point.
+Construction cue: raise an apex above the circular base.
+
+29. Prism
+How it appears: a polygon extended evenly through depth.
+Construction cue: extrude a constructible polygon.
+
+30. Pyramid
+How it appears: a polygon gathered to one apex.
+Construction cue: connect all base vertices to a single top point.
+
+Approximation Notes
+Traditional geometry books often mention forms such as ovals and spirals nearby,
+even when they are not strict elementary ruler-and-compass figures.
+That is why approximation-friendly progressions can still feel valid and useful.

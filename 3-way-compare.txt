@@ -1,0 +1,182 @@
+Three-way comparison
+thread thinker vs quiet circuit vs pattern garden
+
+Purpose:
+Compare the three strongest early-side-project candidates against each other, not just on their own merits.
+
+Short take
+
+- thread thinker = fastest path to a satisfying playable prototype
+- quiet circuit = safest balance of clean scope and room for identity
+- pattern garden = most original-feeling, but needs the most design care early
+
+Quick ratings
+
+1. Fastest to first playable
+- thread thinker: 9.5/10
+- quiet circuit: 8.8/10
+- pattern garden: 7.4/10
+
+2. Easiest to scope tightly
+- thread thinker: 9.1/10
+- quiet circuit: 8.7/10
+- pattern garden: 7.0/10
+
+3. Lowest art / content burden
+- thread thinker: 9.3/10
+- quiet circuit: 8.9/10
+- pattern garden: 7.6/10
+
+4. Most naturally original
+- pattern garden: 9.0/10
+- quiet circuit: 7.6/10
+- thread thinker: 6.8/10
+
+5. Best immediate tactile satisfaction
+- thread thinker: 9.4/10
+- quiet circuit: 8.6/10
+- pattern garden: 7.8/10
+
+6. Best long-term expansion room
+- pattern garden: 9.1/10
+- quiet circuit: 8.5/10
+- thread thinker: 7.4/10
+
+7. Best fit for "learn by building"
+- thread thinker: 9.2/10
+- quiet circuit: 8.9/10
+- pattern garden: 8.0/10
+
+8. Best fit for "feels like mine"
+- pattern garden: 8.9/10
+- quiet circuit: 8.0/10
+- thread thinker: 7.5/10
+
+Layer-two comparison
+
+thread thinker
+What it does better than the other two:
+- quickest to get into a playable state
+- easiest to understand at a glance
+- strongest immediate hand-feel and puzzle clarity
+- lowest dependence on theme, writing, or content sets
+
+What it does worse than the other two:
+- less ownable unless it has a distinct presentation or twist
+- easier to feel like "a good mini-game" than "a whole game"
+- long-term differentiation is harder
+
+What it teaches well:
+- node/edge representation
+- interaction feel
+- puzzle readability
+- level generation or authored challenge flow
+
+Main risk:
+- you build it fast, it works, but then it stalls because the next layer is not obvious
+
+Best use case:
+- first side prototype to get something playable in your hands quickly
+
+quiet circuit
+What it does better than the other two:
+- best middle ground between familiar and ownable
+- stronger theme identity potential than thread thinker
+- still very prototypeable without requiring complex content authoring
+- easier to layer mechanics onto than pure untangle
+
+What it does worse than the other two:
+- not as instantly tactile as thread thinker
+- not as fresh or expressive as pattern garden
+- can slip into generic "pipe puzzle" if the twist is weak
+
+What it teaches well:
+- grid logic
+- route systems
+- visual feedback
+- mechanic layering through tile behavior
+
+Main risk:
+- technically solid but emotionally flat if the presentation and constraint design are too ordinary
+
+Best use case:
+- first or second prototype if you want a cleaner path to "simple but still mine"
+
+pattern garden
+What it does better than the other two:
+- strongest mood and personality
+- most room for surprise, beauty, and expressive design
+- easiest to make feel unlike a stock puzzle game
+- can bridge puzzle and toy in a compelling way
+
+What it does worse than the other two:
+- hardest to define clearly in the first prototype
+- more likely to feel vague if rules are not crisp
+- more design iteration needed before it becomes obviously fun
+
+What it teaches well:
+- systemic rule interaction
+- visual feedback tied to mechanics
+- designing for both beauty and logic
+
+Main risk:
+- the prototype looks interesting but does not yet feel convincingly game-like
+
+Best use case:
+- follow-up prototype after one smaller project, or first project if originality matters more than speed
+
+Relative pros and cons
+
+If you choose thread thinker over quiet circuit:
+- pro: faster, tighter, more tactile
+- con: less identity space, easier to cap out early
+
+If you choose thread thinker over pattern garden:
+- pro: much easier to finish a real first version
+- con: less expressive and less uniquely yours
+
+If you choose quiet circuit over thread thinker:
+- pro: more room to make it distinct
+- con: slightly slower to get to that first "this feels good" moment
+
+If you choose quiet circuit over pattern garden:
+- pro: safer scope and clearer mechanics
+- con: less surprise and less artistic personality
+
+If you choose pattern garden over thread thinker:
+- pro: more original, more atmosphere, more creative ownership
+- con: slower path to the first dependable prototype
+
+If you choose pattern garden over quiet circuit:
+- pro: more memorable and less likely to feel derivative
+- con: higher design ambiguity and iteration cost
+
+Recommendation by goal
+
+If the goal is:
+"I want a quick win and a playable thing soon"
+- pick thread thinker
+
+If the goal is:
+"I want the best balance of practical and distinct"
+- pick quiet circuit
+
+If the goal is:
+"I want the one with the most soul / identity potential"
+- pick pattern garden
+
+My actual recommendation
+
+1. thread thinker as prototype one
+2. quiet circuit as prototype two
+3. pattern garden as the more personal / expressive follow-up once momentum exists
+
+Reason:
+That order gives you:
+- a fast tactile build
+- then a cleaner "make it mine" systems puzzle
+- then a more original design space once you already have some game-building reps
+
+If only one is chosen right now:
+- thread thinker is the safest first pick
+- quiet circuit is the smartest first pick if you already know you want a little more identity
