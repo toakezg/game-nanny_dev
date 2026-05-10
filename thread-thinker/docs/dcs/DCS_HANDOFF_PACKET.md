@@ -29,6 +29,7 @@
 - `docs/dcs/2-expansion/PLAYABLE_LOOP_NODE.md`
 - `docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md`
 - `docs/dcs/4-reflection/DCS_REFLECTION_AND_WORKFLOW_REVIEW.md`
+- `docs/dcs/4-reflection/DCS_RECURSIVE_FORGE_SKILL_READINESS.md`
 - `docs/dcs/DCS_HANDOFF_PACKET.md`
 - `index.html`
 - `styles.css`
@@ -55,7 +56,7 @@
 | DCS-1 Core | Run | `SPEC.md` and `HANDOFF.md` provide enough canonical scope. |
 | DCS-2 Expansion | Run for playable loop only | The core loop is the only node that should be expanded before implementation. |
 | DCS-3 Operations | Run for playable loop and starter-pack completion | The prototype now has 6 hand-authored puzzles, drag interaction, live crossing detection, reset, solved feedback, solve-gated next flow, final Done behavior, and verification evidence. |
-| DCS-4 Reflection | Run | The run needed workflow weak-point analysis and skill-conversion notes. |
+| DCS-4 Reflection | Run | The run produced workflow weak-point analysis and a skill-readiness review for `dcs-recursive-forge`. |
 | DCS-5 Visual | Skipped | Mermaid maps were included, but no separate visual intelligence pass is needed yet. |
 | DCS-6 Agents | Skipped | The project is too small for multi-agent ownership. |
 | DCS-7 Living System | Skipped | No repeated maintenance loop exists yet. |
@@ -89,7 +90,8 @@ flowchart TD
 - A mobile viewport screenshot at 390x760 confirmed the status text, controls, and canvas remain visible without overlap.
 - A third custom Playwright verification covered all 6 puzzles after starter-pack completion: every puzzle starts tangled, every known solution reaches 0 crossings by dragging, reset restores each puzzle, Next remains solve-gated, the final Done button remains disabled and does not advance, shared-endpoint skip behavior still holds, and no browser console errors were reported.
 - A second mobile viewport screenshot at 390x760 confirmed the six-puzzle build still fits without overlap.
-- The workflow review now has live DCS-3 evidence for future skill conversion.
+- `docs/dcs/4-reflection/DCS_RECURSIVE_FORGE_SKILL_READINESS.md` reviews the completed DCS-0 through DCS-3 run as evidence for a future `dcs-recursive-forge` skill.
+- No gameplay code was changed during the DCS-4 skill-readiness pass.
 
 ## DCS-3 Operation Summary
 
@@ -109,19 +111,5 @@ Current puzzle set:
 ## Best Next Prompt
 
 ```text
-Continue the DCS Recursive Forge Workflow for F:\projects\game-nanny\thread-thinker using the workflow reference at F:\toakezg\workflows\dcs-recursive-forge-workflow.md. Re-read docs/dcs/DCS_HANDOFF_PACKET.md, docs/dcs/3-operations/PLAYABLE_LOOP_OPERATIONS.md, docs/dcs/4-reflection/DCS_REFLECTION_AND_WORKFLOW_REVIEW.md, progress.md, SPEC.md, HANDOFF.md, app.js, and puzzles.js. Run a bounded DCS-4 reflection pass only. Do not add puzzles, do not change gameplay code unless you find a documentation-breaking bug, and do not enter DCS-5 visuals, DCS-6 agents, or DCS-7 automation.
-
-Goal: review the completed DCS-0 through DCS-3 Thread Thinker runs as evidence for turning DCS Recursive Forge into a reusable skill. Identify what the workflow handled well, where it was vague, what should become mandatory skill steps, what should remain optional, and what guardrails prevent over-expansion. Produce a skill-readiness note under docs/dcs/4-reflection/ and update docs/dcs/DCS_HANDOFF_PACKET.md and progress.md.
-
-Include:
-- source evidence table
-- workflow weak points from this project
-- recommended skill trigger wording
-- required inputs and output-location rules
-- layer readiness gates
-- generated/cache folder skip rules
-- verification requirements for docs-only, code, and game/content runs
-- bounded prompt template examples
-- risks of lifting the bounds too early
-- next bounded prompt
+Use the skill-creator workflow to draft a new local Codex skill named dcs-recursive-forge from the evidence in F:\projects\game-nanny\thread-thinker\docs\dcs\4-reflection\DCS_RECURSIVE_FORGE_SKILL_READINESS.md and the workflow source at F:\toakezg\workflows\dcs-recursive-forge.md. Do not modify the Thread Thinker gameplay code. Ask before writing outside the approved skill location. Create only the first skill draft: SKILL.md plus optional references if needed. Keep the skill concise, include trigger wording in the frontmatter description, include layer gates, skip rules, output-location rules, verification modes, and bounded prompt templates. Run the skill validation script if available, then report exact files created and the next forward-test prompt.
 ```
