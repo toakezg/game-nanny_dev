@@ -2,6 +2,7 @@
 
 ## Active
 
+- [ ] Tighten `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md` from `docs/dcs/4-reflection/DCS_SKILL_FORWARD_TEST_001.md`.
 - [ ] Prepare a forward-test prompt for a docs-only target.
 - [ ] Prepare a forward-test prompt for an implementation-ready DCS-3 node.
 
@@ -24,3 +25,4 @@
 - [x] Verify the DCS-5/6/7 gameplay slice in browser.
 - [x] Refine `C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md` with higher-layer cycle guidance.
 - [x] Add Mermaid stability maps to relevant DCS/core docs.
+- [x] Forward-test the refined skill inside Thread Thinker with `--cycle 1`.

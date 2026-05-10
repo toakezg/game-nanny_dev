@@ -31,6 +31,7 @@
 - `docs/dcs/4-reflection/DCS_REFLECTION_AND_WORKFLOW_REVIEW.md`
 - `docs/dcs/4-reflection/DCS_RECURSIVE_FORGE_SKILL_READINESS.md`
 - `docs/dcs/4-reflection/DCS_STABILITY_REVIEW_001.md`
+- `docs/dcs/4-reflection/DCS_SKILL_FORWARD_TEST_001.md`
 - `docs/dcs/DCS_HANDOFF_PACKET.md`
 - `index.html`
 - `styles.css`
@@ -130,6 +131,10 @@ flowchart TD
 - Marker-toggle Playwright verification passed: markers start visible, toggle to hidden, toggle back to visible, crossing data remains unchanged, first puzzle solution still reaches 0 crossings, shared-endpoint skip remains 0, and no browser console errors were reported. Screenshots: `test-artifacts/stability-toggle/markers-on.png`, `markers-off.png`.
 - Mobile marker-toggle verification at 390x760 passed with no horizontal overflow. Screenshot: `test-artifacts/stability-toggle/mobile.png`.
 - All-six-puzzle verification passed after the marker-toggle change: every puzzle starts tangled, every known solution reaches 0 crossings, reset restores each puzzle, marker visibility is represented in text state, and shared-endpoint skip remains 0.
+- DCS-4 forward-test review confirmed the refined local `dcs-recursive-forge` skill matches the actual Thread Thinker cycle on target resolution, bounded layers, DCS-1/2/3 touch-back, DCS-5 diagnostics, DCS-6 deterministic local roles, DCS-7 in-memory feedback, verification, and next-prompt handoff.
+- `docs/dcs/4-reflection/DCS_SKILL_FORWARD_TEST_001.md` records four skill tightening points: optional higher-layer output folders, clearer DCS-6 label, named higher-layer verification mode, and explicit handoff/progress updates after higher-layer cycles.
+- Skill validation command `python C:\Users\natha\.codex\skills\.system\skill-creator\scripts\quick_validate.py C:\Users\natha\.codex\skills\dcs-recursive-forge` returned `Skill is valid!` during the forward test.
+- Runtime no-change checks passed: `git diff -- thread-thinker/app.js thread-thinker/styles.css thread-thinker/index.html thread-thinker/puzzles.js` and `git status --short -- thread-thinker/app.js thread-thinker/styles.css thread-thinker/index.html thread-thinker/puzzles.js` returned no output.
 
 ## DCS-3 Operation Summary
 
@@ -149,5 +154,5 @@ Current puzzle set:
 ## Best Next Prompt
 
 ```text
-Forward-test the refined local `dcs-recursive-forge` skill inside F:\projects\game-nanny\thread-thinker with --cycle 1. Re-read docs/core, docs/dcs/DCS_HANDOFF_PACKET.md, docs/dcs/4-reflection/DCS_STABILITY_REVIEW_001.md, docs/dcs/4-reflection/DCS_5_6_7_CYCLE_REVIEW.md, app.js, styles.css, and C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md. Run a bounded DCS-4 review only: evaluate whether the higher-layer guidance in the skill matches the actual Thread Thinker cycle, list any mismatches, and propose one next bounded gameplay or workflow pass. Do not change runtime code unless verification reveals a bug. Validate the skill, update the handoff packet and progress.md with exact commands/results, and stop.
+Continue Thread Thinker inside F:\projects\game-nanny\thread-thinker. Re-read C:\Users\natha\.codex\skills\dcs-recursive-forge\SKILL.md, docs/dcs/4-reflection/DCS_SKILL_FORWARD_TEST_001.md, docs/dcs/DCS_HANDOFF_PACKET.md, and progress.md. Run a bounded skill-text tightening pass only. Do not change Thread Thinker runtime code. Update the local dcs-recursive-forge skill to: include optional 5-visual/6-agents/7-living-system output folders when higher layers are explicitly opened; qualify DCS-6 as deterministic local roles before multi-agent orchestration; add a named higher-layer gameplay-cycle verification mode; and require handoff/progress updates after higher-layer cycles. Run the skill validation script, update the handoff packet and progress.md with exact results, and stop.
 ```
