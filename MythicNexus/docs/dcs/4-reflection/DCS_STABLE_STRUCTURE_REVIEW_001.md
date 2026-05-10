@@ -36,6 +36,8 @@ The bounded environment verification operation recreated `.venv` with Python 3.1
 
 The pass deliberately used a non-writing runtime check instead of `python run.py --export`, so no visual output was regenerated.
 
+The current rerun of that environment check confirmed the same `.venv` now reports Python 3.14.4, imports the required packages, and still verifies `data/network.yaml` with 9 nodes and 19 edge records.
+
 ## Newly Exposed Graph Semantics Zone
 
 Runtime verification exposed a new stable question: `data/network.yaml` has 19 edge records, but `nx.Graph()` produces 17 graph edges because reciprocal relationships collapse in an undirected graph.
@@ -52,6 +54,8 @@ flowchart TD
 ```
 
 This is not a bug by itself. It is the next derivable DCS-3 decision point because the runtime is now verified enough to reveal the model behavior.
+
+The environment verification pass did not resolve the semantic choice; it only proved the runtime remains healthy enough for the next bounded audit.
 
 ## Layer Formation Logic
 

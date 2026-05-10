@@ -113,3 +113,49 @@ This is not an environment failure. It is a graph semantics decision point:
 This operation did not run `python run.py --export` because the non-writing `NexusGraph.to_nx` path was enough to verify runtime graph construction. No visual output was regenerated.
 
 No DCS-5 visual diagnostics, DCS-6 roles/agents, or DCS-7 automation were opened.
+
+## Fresh Verification Rerun
+
+This pass re-read the DCS packet and source surface, reused the repaired `.venv`, and re-checked the existing graph runtime without changing project code.
+
+Commands run:
+
+```powershell
+.venv\Scripts\python.exe -c "import sys, networkx, yaml, matplotlib, tqdm; print('python', sys.version.split()[0]); print('exe', sys.executable); print('networkx', networkx.__version__); print('yaml', yaml.__version__); print('matplotlib', matplotlib.__version__); print('tqdm', tqdm.__version__)"
+@'
+import yaml
+from pathlib import Path
+p = Path('data/network.yaml')
+data = yaml.safe_load(p.read_text(encoding='utf-8'))
+nodes = {n['id'] for n in data.get('nodes', [])}
+edges = data.get('edges', [])
+missing = sorted({endpoint for e in edges for endpoint in (e.get('source'), e.get('target')) if endpoint not in nodes})
+print('nodes', len(nodes), sorted(nodes))
+print('edges', len(edges))
+print('missing_edge_nodes', missing)
+'@ | .venv\Scripts\python.exe -
+@'
+from pathlib import Path
+from mythicnexus.data_loader import load_all
+from mythicnexus.network_model import NexusGraph
+cfg = load_all(Path('data'))
+net = cfg['network']
+graph = NexusGraph(nodes=net['nodes'], edges=net['edges'], decay=net.get('decay', 0.01), jitter=net.get('jitter', 0.02))
+G = graph.to_nx()
+print('loaded_nodes', len(net['nodes']))
+print('loaded_edges', len(net['edges']))
+print('nx_nodes', G.number_of_nodes())
+print('nx_edges', G.number_of_edges())
+print('has_art', G.has_node('art'))
+print('has_tarot', G.has_node('tarot'))
+'@ | .venv\Scripts\python.exe -
+Get-Content .venv\pyvenv.cfg
+```
+
+Results:
+
+- `.venv\Scripts\python.exe` reports Python 3.14.4 at `F:\projects\MythicNexus\MythicNexus\.venv\Scripts\python.exe`.
+- Package imports succeeded for `networkx 3.6.1`, `yaml 6.0.3`, `matplotlib 3.10.9`, and `tqdm 4.67.3`.
+- YAML endpoint verification returned `nodes 9`, `edges 19`, and `missing_edge_nodes []`.
+- Runtime graph verification returned `loaded_nodes 9`, `loaded_edges 19`, `nx_nodes 9`, `nx_edges 17`, `has_art True`, and `has_tarot True`.
+- `run.py --export` was not needed for this pass because the non-writing `NexusGraph.to_nx` path already verified the graph runtime.

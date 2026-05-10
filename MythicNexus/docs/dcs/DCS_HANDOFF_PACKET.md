@@ -18,6 +18,8 @@ A follow-up bounded DCS-3 operation resolved the `data/network.yaml` undeclared 
 
 A second bounded DCS-3 operation repaired the local `.venv`, installed only `requirements.txt`, and verified the existing runtime graph path through `NexusGraph.to_nx` without regenerating visuals.
 
+This continued DCS-3 environment verification pass re-read the DCS packet and source surface, reused the repaired `.venv`, and rechecked the runtime graph path with a non-writing `NexusGraph.to_nx` validation.
+
 No DCS-5 visual diagnostic, DCS-6 role/agent layer, or DCS-7 living-system automation has been entered.
 
 ## Files Created
@@ -70,6 +72,7 @@ No DCS-5 visual diagnostic, DCS-6 role/agent layer, or DCS-7 living-system autom
 | Web data observation | `web/network_view.html` embeds graph data separately from `data/network.yaml`. |
 | Runtime environment observation | `.venv` was rebuilt with Python 3.14, requirements were installed, and `NexusGraph.to_nx` now verifies. |
 | Graph semantics observation | YAML has 19 edge records; `nx.Graph()` produces 17 graph edges because reciprocal edge records collapse in the undirected graph model. |
+| Continued environment verification | Reused the repaired `.venv`, confirmed Python 3.14.4 and `networkx 3.6.1`, and rechecked `NexusGraph.to_nx` without writing visuals. |
 
 ## Layer Status
 
@@ -376,6 +379,56 @@ Final verification results:
 - Skill validation returned `Skill is valid!`.
 - Final docs listing showed eight DCS files.
 - `git status --short` was blocked by Git safe-directory protection for the outer repository at `F:/projects/MythicNexus`; no global Git config change was made.
+
+## DCS-3 Environment Verification Cycle 003
+
+Files touched:
+
+- `docs/dcs/3-operations/ENVIRONMENT_VERIFICATION_OPERATION.md`
+- `docs/dcs/4-reflection/DCS_STABLE_STRUCTURE_REVIEW_001.md`
+- `docs/dcs/DCS_HANDOFF_PACKET.md`
+
+Commands run:
+
+```powershell
+.venv\Scripts\python.exe -c "import sys, networkx, yaml, matplotlib, tqdm; print('python', sys.version.split()[0]); print('exe', sys.executable); print('networkx', networkx.__version__); print('yaml', yaml.__version__); print('matplotlib', matplotlib.__version__); print('tqdm', tqdm.__version__)"
+@'
+import yaml
+from pathlib import Path
+p = Path('data/network.yaml')
+data = yaml.safe_load(p.read_text(encoding='utf-8'))
+nodes = {n['id'] for n in data.get('nodes', [])}
+edges = data.get('edges', [])
+missing = sorted({endpoint for e in edges for endpoint in (e.get('source'), e.get('target')) if endpoint not in nodes})
+print('nodes', len(nodes), sorted(nodes))
+print('edges', len(edges))
+print('missing_edge_nodes', missing)
+'@ | .venv\Scripts\python.exe -
+@'
+from pathlib import Path
+from mythicnexus.data_loader import load_all
+from mythicnexus.network_model import NexusGraph
+cfg = load_all(Path('data'))
+net = cfg['network']
+graph = NexusGraph(nodes=net['nodes'], edges=net['edges'], decay=net.get('decay', 0.01), jitter=net.get('jitter', 0.02))
+G = graph.to_nx()
+print('loaded_nodes', len(net['nodes']))
+print('loaded_edges', len(net['edges']))
+print('nx_nodes', G.number_of_nodes())
+print('nx_edges', G.number_of_edges())
+print('has_art', G.has_node('art'))
+print('has_tarot', G.has_node('tarot'))
+'@ | .venv\Scripts\python.exe -
+Get-Content .venv\pyvenv.cfg
+```
+
+Results:
+
+- `.venv\Scripts\python.exe` reports Python 3.14.4 at `F:\projects\MythicNexus\MythicNexus\.venv\Scripts\python.exe`.
+- Package imports succeeded for `networkx 3.6.1`, `yaml 6.0.3`, `matplotlib 3.10.9`, and `tqdm 4.67.3`.
+- YAML endpoint verification returned `nodes 9`, `edges 19`, and `missing_edge_nodes []`.
+- Runtime graph verification returned `loaded_nodes 9`, `loaded_edges 19`, `nx_nodes 9`, `nx_edges 17`, `has_art True`, and `has_tarot True`.
+- `docs/dcs/3-operations/ENVIRONMENT_VERIFICATION_OPERATION.md` is the authoritative operation note for this pass.
 
 ## Best Next Prompt
 
